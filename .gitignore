@@ -1,0 +1,9 @@
+# 系統與編輯器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Arduino 編譯輸出
+firmware/**/build/

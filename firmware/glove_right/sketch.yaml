@@ -1,0 +1,2 @@
+# arduino-cli 預設板子設定（Arduino IDE 請手動選：見 firmware/README.md）
+default_fqbn: esp32:esp32:XIAO_ESP32C3:PartitionScheme=huge_app
