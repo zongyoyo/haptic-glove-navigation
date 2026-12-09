@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+<rect x="0" y="0" width="1120" height="760" rx="0" fill="#F7F5F0"/>
+<text x="60" y="60" font-size="26" font-weight="900" fill="#1B1E22" text-anchor="start">右手手套接線圖</text>
+<text x="60" y="90" font-size="14" font-weight="400" fill="#6B6760" text-anchor="start">只負責提示：震動＋燈號，透過 ESP-NOW 接收左手轉來的指令（不接按鈕）</text>
+<text x="1060" y="60" font-size="14" font-weight="700" fill="#9A5300" text-anchor="end">XIAO ESP32C3</text>
+<text x="1060" y="82" font-size="12" font-weight="400" fill="#6B6760" text-anchor="end">firmware/glove_right/config.h</text>
+<rect x="545" y="152" width="50" height="22" rx="6" fill="#9CA3AF"/>
+<text x="570" y="145" font-size="11" font-weight="700" fill="#6B6760" text-anchor="middle">USB-C</text>
+<rect x="480" y="170" width="180" height="412" rx="16" fill="#1B1E22"/>
+<text x="570.0" y="196" font-size="15" font-weight="700" fill="#F7F4EE" text-anchor="middle">XIAO ESP32C3</text>
+<rect x="471" y="201" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="496" y="211" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="start">D0</text>
+<text x="496" y="226" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO2</text>
+<rect x="471" y="251" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="496" y="261" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="start">D1</text>
+<text x="496" y="276" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO3</text>
+<rect x="471" y="301" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="496" y="311" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="start">D2</text>
+<text x="496" y="326" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO4</text>
+<rect x="471" y="351" width="18" height="18" rx="4" fill="#F2A31B"/>
+<text x="496" y="361" font-size="14" font-weight="700" fill="#F2A31B" text-anchor="start">D3</text>
+<text x="496" y="376" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO5</text>
+<rect x="471" y="401" width="18" height="18" rx="4" fill="#F2A31B"/>
+<text x="496" y="411" font-size="14" font-weight="700" fill="#F2A31B" text-anchor="start">D4</text>
+<text x="496" y="426" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO6</text>
+<rect x="471" y="451" width="18" height="18" rx="4" fill="#F2A31B"/>
+<text x="496" y="461" font-size="14" font-weight="700" fill="#F2A31B" text-anchor="start">D5</text>
+<text x="496" y="476" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO7</text>
+<rect x="471" y="501" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="496" y="511" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="start">D6</text>
+<text x="496" y="526" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="start">GPIO21</text>
+<rect x="651" y="201" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="644" y="211" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="end">5V</text>
+<rect x="651" y="251" width="18" height="18" rx="4" fill="#F2A31B"/>
+<text x="644" y="261" font-size="14" font-weight="700" fill="#F2A31B" text-anchor="end">GND</text>
+<rect x="651" y="301" width="18" height="18" rx="4" fill="#F2A31B"/>
+<text x="644" y="311" font-size="14" font-weight="700" fill="#F2A31B" text-anchor="end">3V3</text>
+<rect x="651" y="351" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="644" y="361" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="end">D10</text>
+<text x="644" y="376" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="end">GPIO10</text>
+<rect x="651" y="401" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="644" y="411" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="end">D9</text>
+<text x="644" y="426" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="end">GPIO9</text>
+<rect x="651" y="451" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="644" y="461" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="end">D8</text>
+<text x="644" y="476" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="end">GPIO8</text>
+<rect x="651" y="501" width="18" height="18" rx="4" fill="#4B5058"/>
+<text x="644" y="511" font-size="14" font-weight="700" fill="#8A8F98" text-anchor="end">D7</text>
+<text x="644" y="526" font-size="10" font-weight="400" fill="#A9A49B" text-anchor="end">GPIO20</text>
+<text x="570.0" y="548" font-size="11" font-weight="400" fill="#A9A49B" text-anchor="middle">背面焊點</text>
+<text x="570.0" y="566" font-size="13" font-weight="700" fill="#F7F4EE" text-anchor="middle">BAT+  ／  BAT−</text>
+<polyline points="669,260 700,260" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="700,260 700,272" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="689,272 711,272" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="693,276 707,276" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="697,280 703,280" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="669,310 735,310" fill="none" stroke="#D64545" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="735" y="298" width="46" height="24" rx="12" fill="#D64545"/>
+<text x="758" y="315" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3V3</text>
+<text x="790" y="315" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">供電給 DRV2605L、WS2812B</text>
+<polyline points="471,210 400,210" fill="none" stroke="#6B6760" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+<rect x="250" y="192" width="150" height="36" rx="8" fill="#F7F5F0" stroke="#6B6760" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="325" y="215" font-size="12" font-weight="700" fill="#6B6760" text-anchor="middle">1:2 分壓 → BAT+</text>
+<text x="60" y="208" font-size="15" font-weight="700" fill="#6B6760" text-anchor="start">電池電壓（可選）</text>
+<text x="60" y="227" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">預設不接，見注意事項</text>
+<rect x="250" y="330" width="150" height="92" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
+<text x="262" y="354" font-size="15" font-weight="700" fill="#1B1E22" text-anchor="start">WS2812B</text>
+<text x="262" y="372" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">手背燈號</text>
+<text x="390" y="399" font-size="12" font-weight="700" fill="#7C3AED" text-anchor="end">DIN</text>
+<polyline points="471,360 455,360 455,394 400,394" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="400" cy="394" r="4" fill="#7C3AED"/>
+<text x="260" y="396" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">VDD</text>
+<text x="260" y="414" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">GND</text>
+<polyline points="250,392 226,392" fill="none" stroke="#D64545" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="180" y="380" width="46" height="24" rx="12" fill="#D64545"/>
+<text x="203" y="397" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3V3</text>
+<polyline points="250,410 190,410" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="190,410 190,422" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="179,422 201,422" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="183,426 197,426" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="187,430 193,430" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="250" y="462" width="150" height="150" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
+<text x="325.0" y="486" font-size="15" font-weight="700" fill="#1B1E22" text-anchor="middle">DRV2605L</text>
+<text x="325.0" y="504" font-size="11" font-weight="400" fill="#6B6760" text-anchor="middle">震動驅動 · I²C 0x5A</text>
+<text x="390" y="539" font-size="12" font-weight="700" fill="#2563EB" text-anchor="end">SDA</text>
+<text x="390" y="579" font-size="12" font-weight="700" fill="#059669" text-anchor="end">SCL</text>
+<polyline points="471,410 440,410 440,534 400,534" fill="none" stroke="#2563EB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="471,460 462,460 462,574 400,574" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="400" cy="534" r="4" fill="#2563EB"/>
+<circle cx="400" cy="574" r="4" fill="#059669"/>
+<text x="260" y="532" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">VIN</text>
+<text x="260" y="554" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">GND</text>
+<text x="260" y="578" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">OUT+</text>
+<text x="260" y="600" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">OUT−</text>
+<polyline points="250,528 226,528" fill="none" stroke="#D64545" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="180" y="516" width="46" height="24" rx="12" fill="#D64545"/>
+<text x="203" y="533" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3V3</text>
+<polyline points="250,550 190,550" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="190,550 190,562" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="179,562 201,562" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="183,566 197,566" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="187,570 193,570" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="250,574 150,574 150,660 136,660" fill="none" stroke="#9A5300" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="250,596 165,596 165,676 136,676" fill="none" stroke="#9A5300" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110" cy="668" r="28" fill="#FFFFFF" stroke="#9A5300" stroke-width="2.5"/>
+<text x="110" y="674" font-size="18" font-weight="700" fill="#9A5300" text-anchor="middle">M</text>
+<text x="110" y="718" font-size="13" font-weight="700" fill="#1B1E22" text-anchor="middle">LRA 線性馬達</text>
+<polyline points="545,582 545,640" fill="none" stroke="#D64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="595,582 595,640" fill="none" stroke="#1B1E22" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="505" y="640" width="130" height="54" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
+<text x="570" y="663" font-size="13" font-weight="700" fill="#1B1E22" text-anchor="middle">鋰聚合物電池</text>
+<text x="570" y="682" font-size="12" font-weight="400" fill="#6B6760" text-anchor="middle">3.7 V</text>
+<text x="537" y="620" font-size="11" font-weight="700" fill="#D64545" text-anchor="end">BAT+</text>
+<text x="603" y="620" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="start">BAT−</text>
+<rect x="720" y="330" width="370" height="232" rx="14" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
+<text x="740" y="360" font-size="15" font-weight="700" fill="#9A5300" text-anchor="start">接線重點</text>
+<text x="740" y="390" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 所有 GND 接在一起；3V3 由 XIAO 的 3V3 腳供電</text>
+<text x="740" y="416" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 右手不接按鈕；其他接法與左手完全相同</text>
+<text x="740" y="442" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• DRV2605L 的 IN/TRIG 不用接</text>
+<text x="740" y="468" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• WS2812B 只有 1 顆、亮度 40/255，3.3 V 就夠</text>
+<text x="740" y="494" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• D0（GPIO2）是開機腳：第一次燒錄先別接分壓電阻</text>
+<text x="740" y="520" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 接好分壓後把 config.h 的 BATTERY_ENABLED 改成 1</text>
+<text x="740" y="546" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• ESP32 DevKit 腳位對照見 firmware/README.md</text>
+<polyline points="745,626 745,638" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="734,638 756,638" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="738,642 752,642" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="742,646 748,646" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="765" y="644" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">＝ 接 XIAO 的 GND</text>
+<rect x="899" y="628" width="46" height="24" rx="12" fill="#D64545"/>
+<text x="922" y="645" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3V3</text>
+<text x="955" y="645" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">＝ 接 XIAO 的 3V3</text>
+</svg>

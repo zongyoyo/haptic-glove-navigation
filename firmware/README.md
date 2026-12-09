@@ -8,6 +8,8 @@
 
 協定規格：[../docs/ble-protocol.md](../docs/ble-protocol.md)
 
+接線圖：[左手](../docs/wiring/wiring_left.svg)、[右手](../docs/wiring/wiring_right.svg)（改腳位後執行 `python docs/wiring/make_wiring.py` 重新產生，要和 `config.h` 一致）
+
 ## 左右手共用檔
 
 `protocol.h`、`haptics.*`、`leds.*`、`cue_player.*` 左右手完全相同（檔案第一行有標示）。
@@ -42,6 +44,8 @@ Arduino IDE 無法讓兩個 sketch 共用同一個檔案，所以：
 ```
 
 ## 左手：接線
+
+![左手手套接線圖](../docs/wiring/wiring_left.svg)
 
 | 元件 | XIAO ESP32C3 | ESP32 DevKit |
 |---|---|---|
@@ -114,6 +118,8 @@ status           顯示連線、DRV2605L 是否偵測到
 **編譯設定**同左手（XIAO_ESP32C3 或 ESP32 Dev Module，Partition Scheme 選 Huge APP）。
 
 **接線**：和左手相同的腳位，只是沒有按鈕。
+
+![右手手套接線圖](../docs/wiring/wiring_right.svg)
 
 | 元件 | XIAO ESP32C3 | ESP32 DevKit |
 |---|---|---|

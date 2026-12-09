@@ -19,6 +19,12 @@ Android App ──BLE──▶ 左手手套（ESP32，主控）──ESP-NOW─�
   導航通知                震動（LRA＋DRV2605L）＋燈號（WS2812B）  震動＋燈號
 ```
 
+## 接線
+
+![左手手套接線圖](docs/wiring/wiring_left.svg)
+
+右手接法相同但不接按鈕：[右手接線圖](docs/wiring/wiring_right.svg)。燒錄步驟見 [firmware/README.md](firmware/README.md)。
+
 ## 提示方式
 
 | 階段 | 時機 | 震動 | 燈號 |
@@ -38,6 +44,7 @@ Android App ──BLE──▶ 左手手套（ESP32，主控）──ESP-NOW─�
 | [`firmware/glove_left/`](firmware/glove_left/) | 左手韌體（Arduino，ESP32／XIAO ESP32C3） | [README](firmware/README.md) |
 | [`firmware/glove_right/`](firmware/glove_right/) | 右手韌體 | [README](firmware/README.md) |
 | [`docs/ble-protocol.md`](docs/ble-protocol.md) | 手機 ↔ 手套 BLE 協定、韌體端規則 | |
+| [`docs/wiring/`](docs/wiring/) | 左右手接線圖（XIAO ESP32C3） | [左手](docs/wiring/wiring_left.svg)・[右手](docs/wiring/wiring_right.svg) |
 
 ## 目前進度
 
