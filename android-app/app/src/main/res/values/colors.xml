@@ -2,6 +2,6 @@
 <resources>
     <color name="brand_ink">#1B1E22</color>
     <color name="brand_amber">#F2A31B</color>
-    <color name="brand_cream">#F2F0EB</color>
-    <color name="night_background">#15171A</color>
+    <!-- 開機動畫影片的底色 -->
+    <color name="boot_black">#000000</color>
 </resources>

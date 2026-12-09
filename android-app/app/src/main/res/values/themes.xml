@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 只負責啟動瞬間的視窗底色，畫面本身由 Compose 主題（ui/theme/Theme.kt）決定 -->
+    <!-- 啟動瞬間的視窗底色用黑色，和開機動畫影片（黑底）接起來；之後的畫面由 Compose 主題決定 -->
     <style name="Theme.HapticGlove" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/brand_cream</item>
+        <item name="android:windowBackground">@color/boot_black</item>
         <item name="android:colorAccent">@color/brand_amber</item>
     </style>
 </resources>
