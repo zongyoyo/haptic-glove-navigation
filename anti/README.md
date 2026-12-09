@@ -31,7 +31,7 @@
 | [`3mf/glove_both_hands_assembly_preview.3mf`](3mf/glove_both_hands_assembly_preview.3mf) | 左右雙手對稱上手組裝 3D 預覽 |
 | [`3mf/glove_left_housing_assembly.3mf`](3mf/glove_left_housing_assembly.3mf) | 手背主機盒＋內部電子元件擺放干涉檢查預覽 |
 
-### 2. 獨立零件 `.stl`（全部已平放於 Z=0 最佳列印面，詳見 `stl/`）
+### 2. 要列印的零件：[`stl/print/`](stl/print)（全部已平放於 Z=0 最佳列印面）
 | 檔名 | 數量（雙手） | 建議材質 | 支撐需求 | 功能說明 |
 |---|---:|---|---|---|
 | `L_01_tpu_base_pad.stl` / `R_01_tpu_base_pad.stl` | 各 1 | **TPU 95A** | 底部淺弧建議開少量支撐 | 手背底墊：底面 **R80 圓弧**貼合手背，頂面平槽穩固包覆主機盒；周邊 15 孔縫線邊＋兩側 **15 mm 魔鬼氈織帶穿孔**（可免縫快速綁測試） |
@@ -45,8 +45,17 @@
 | `C_08_cable_grommet.stl` | **2** | **TPU 95A** | **免支撐** | 拇指側壁 Ø1.8 mm 按鈕線防折護套（卡入上下殼夾槽，防拉扯斷線） |
 | `C_09_knuckle_cable_clip.stl` | **2** | **TPU 95A / PETG** | **免支撐** | 指根關節 S 形餘長走線固定夾（可縫在手套指根處，避免拉煞車時拉扯焊點） |
 
-### 3. 參數化原始檔與生成腳本
-- [`build_models.py`](build_models.py) + [`cad_kernel.py`](cad_kernel.py)：純 Python 參數化 3D 建模核心（零外部依賴），修改 `P` 後執行 `python anti/build_models.py` 即可重新生成所有 STL／3MF 並自動驗證水密性（結果記錄於 [`mesh_report.json`](mesh_report.json)）。**`stl/`、`3mf/` 都是它產生的，改尺寸以這支為準。**
+### 3. 展示用組合體：[`stl/display/`](stl/display)（**不能列印**）
+多個零件疊在一起，還包含電子零件與手部參考模型，只用來看外觀、檢查配置或放進簡報。
+
+| 檔名 | 內容 |
+|---|---|
+| `L_housing_assembled.stl` | 手背主機盒組好的樣子：TPU 底墊、上下殼、導光窗、護套＋內部電子零件 |
+| `L_button_pod_assembled.stl` | 按鈕座組好的樣子，放在食指參考圓柱上（含輕觸開關） |
+| `L_assembly_on_hand.stl` | 左手整隻戴上的樣子：手部參考模型＋主機盒＋按鈕座＋走線 |
+
+### 4. 參數化原始檔與生成腳本
+- [`build_models.py`](build_models.py) + [`cad_kernel.py`](cad_kernel.py)：純 Python 參數化 3D 建模核心（零外部依賴），修改 `P` 後執行 `python anti/build_models.py` 即可重新生成所有 STL／3MF 並自動驗證水密性（結果記錄於 [`mesh_report.json`](mesh_report.json)）。**`stl/print/`、`stl/display/`、`3mf/` 都是它產生的，改尺寸以這支為準。**
 - [`scad/haptic_glove.scad`](scad/haptic_glove.scad)：OpenSCAD 版本，另外手寫、和 `build_models.py` 不是同一份程式，按鈕座內部等細節不完全相同，且**尚未用 OpenSCAD 實際產生驗證過**，只當參考。
 - [`render_previews.py`](render_previews.py)：純 Python 3D Z-buffer 渲染腳本，執行 `python anti/render_previews.py` 可重繪四張多視角預覽圖。
 
@@ -105,7 +114,7 @@
 - **網格**：15 個列印件全部沒有破洞、沒有翻面的三角形、體積為正。
   - 上下殼等零件是多個互相重疊的封閉實體組成（例如下殼 17 個），切片軟體會自動合併。
   - 匯入 SolidWorks 時可能變成多個本體，當參考外形用沒問題，要編輯請在 SolidWorks 重建。
-  - `L_*_assembled.stl`、`L_assembly_on_hand.stl` 是多個零件疊在一起的預覽，不是列印用。
+  - `stl/display/` 裡的組合體是多個零件疊在一起的預覽，不是列印用。
 - **左右鏡射**：右手的底墊、上下殼與左手的 X 鏡射完全一致。
   - 按鈕座本身上下（手背／掌心）對稱，鏡射後就是同一個零件轉向，所以左右共用同一個外形，線一樣朝手腕出。
 - **干涉**：把電池、LRA、XIAO、DRV2605L、WS2812B、天線、USB-C 插頭（含塑膠頭 12 × 6.5）放進組合位置，逐點檢查是否落在殼體裡。

@@ -51,6 +51,8 @@ from cad_kernel import (
 
 OUT_DIR = Path(__file__).parent
 STL_DIR = OUT_DIR / "stl"
+STL_PRINT_DIR = STL_DIR / "print"      # 要列印的單一零件（已平放在列印面）
+STL_DISPLAY_DIR = STL_DIR / "display"  # 展示／檢查用的組合體（零件疊在一起＋電子零件與手部參考，不能列印）
 THREEMF_DIR = OUT_DIR / "3mf"
 
 # ============================================================== Parameters (from docs/mechanical/make_layout.py)
@@ -1321,7 +1323,8 @@ def arrange_plate(meshes: Sequence[Mesh], gap: float = 10.0, max_row_w: float = 
 
 
 def main() -> None:
-    STL_DIR.mkdir(parents=True, exist_ok=True)
+    STL_PRINT_DIR.mkdir(parents=True, exist_ok=True)
+    STL_DISPLAY_DIR.mkdir(parents=True, exist_ok=True)
     THREEMF_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Build all Left Hand master + Common parts (in assembly coordinates)
@@ -1376,7 +1379,7 @@ def main() -> None:
         if not rep["watertight"]:
             all_ok = False
         print(f"[{status}] {name:26s} | tris={rep['tris']:5d} | vol={rep['volume_mm3']:8.1f} mm3 | size={rep['size_mm']}")
-        mesh.export_stl(STL_DIR / f"{name}.stl")
+        mesh.export_stl(STL_PRINT_DIR / f"{name}.stl")
 
     # 4. Build Assemblies (for visual inspection & SolidWorks/Bambu Studio reference)
     # 4a. Left Housing Assembled (with TPU pad + diffuser + grommet + electronics)
@@ -1389,7 +1392,7 @@ def main() -> None:
     housing_merged = Mesh("L_housing_assembled", "#334155")
     for p in housing_asm_parts:
         housing_merged.merge(p)
-    housing_merged.export_stl(STL_DIR / "L_housing_assembled.stl")
+    housing_merged.export_stl(STL_DISPLAY_DIR / "L_housing_assembled.stl")
     export_3mf(THREEMF_DIR / "glove_left_housing_assembly.3mf", housing_asm_parts)
 
     # 4b. Left Button Pod Assembled (on reference index finger cylinder)
@@ -1401,7 +1404,7 @@ def main() -> None:
     pod_merged = Mesh("L_button_pod_assembled", "#9A5300")
     for p in pod_asm_parts:
         pod_merged.merge(p)
-    pod_merged.export_stl(STL_DIR / "L_button_pod_assembled.stl")
+    pod_merged.export_stl(STL_DISPLAY_DIR / "L_button_pod_assembled.stl")
 
     # 4c. Full Left Hand On-Glove Assembly
     ref_hand = build_reference_hand_left()
@@ -1420,7 +1423,7 @@ def main() -> None:
     full_merged = Mesh("L_assembly_on_hand", "#334155")
     for p in full_asm_parts:
         full_merged.merge(p)
-    full_merged.export_stl(STL_DIR / "L_assembly_on_hand.stl")
+    full_merged.export_stl(STL_DISPLAY_DIR / "L_assembly_on_hand.stl")
     export_3mf(THREEMF_DIR / "glove_left_assembly_preview.3mf", full_asm_parts)
 
     # 4d. Both Hands On-Glove Assembly Preview (Left + Mirrored Right!)

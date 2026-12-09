@@ -171,7 +171,7 @@ pages.append(f"""
     </ol>
   </div>
   {cover.html("fig cover-fig")}
-  <footer>零件檔：anti/stl、anti/3mf　·　接線圖：docs/wiring　·　韌體：firmware/<span>1</span></footer>
+  <footer>列印檔：anti/stl/print、anti/3mf　·　接線圖：docs/wiring　·　韌體：firmware/<span>1</span></footer>
 </section>""")
 
 # ---- 零件與工具
@@ -192,7 +192,7 @@ for i, (name, mat, qty, mesh) in enumerate(thumbs):
     cells.append(f'<div class="cell">{f.html("thumb")}<b>{name}</b><span>{mat}　× {qty}</span></div>')
 pages.append(f"""
 <section class="page" id="p2">
-  <header><div class="no">0</div><div><h1>零件與工具</h1><p class="sub">每隻手的數量。列印件在 anti/stl（右手用 R_01–R_04，C_ 開頭左右共用）</p></div></header>
+  <header><div class="no">0</div><div><h1>零件與工具</h1><p class="sub">每隻手的數量。列印件在 anti/stl/print（右手用 R_01–R_04，C_ 開頭左右共用）</p></div></header>
   <div class="body parts-page">
     <div class="grid">{"".join(cells)}</div>
     <aside>
