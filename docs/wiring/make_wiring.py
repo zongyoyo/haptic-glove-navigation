@@ -20,8 +20,7 @@ POWER = "#D64545"
 FONT = "'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif"
 
 # 各訊號線顏色
-C_BTN_A = "#E8711A"
-C_BTN_B = "#C2410C"
+C_BTN = "#E8711A"
 C_LED = "#7C3AED"
 C_SDA = "#2563EB"
 C_SCL = "#059669"
@@ -214,20 +213,21 @@ def make(side: str):
     s.rect(0, 0, W, H, BG, rx=0)
     left = side == "left"
     title = "左手手套接線圖" if left else "右手手套接線圖"
-    sub = ("主控：拇指按鈕＋震動＋燈號，透過 BLE 連手機、ESP-NOW 轉給右手" if left
-           else "只負責提示：震動＋燈號，透過 ESP-NOW 接收左手轉來的指令（不接按鈕）")
+    sub = ("主控：拇指按鈕（播放）＋震動＋燈號，透過 BLE 連手機、ESP-NOW 和右手互傳" if left
+           else "拇指按鈕（音量）＋震動＋燈號，透過 ESP-NOW 收左手的指令、把按鈕事件送給左手")
     s.text(60, 60, title, 26, 900)
     s.text(60, 90, sub, 14, 400, MUTED)
     s.text(W - 60, 60, "XIAO ESP32C3", 14, 700, AMBER_DEEP, "end")
     s.text(W - 60, 82, f"firmware/glove_{side}/config.h", 12, 400, MUTED, "end")
 
-    used_left = {"D3", "D4", "D5"} | ({"D1", "D2"} if left else set())
+    used_left = {"D1", "D3", "D4", "D5"}
     board(s, used_left, {"GND", "3V3"})
     power_pins(s)
     divider_optional(s)
     if left:
-        button(s, PIN_Y[1], PIN_Y[1], 455, C_BTN_A, "按鈕 A", "播放／暫停、切歌")
-        button(s, PIN_Y[2], PIN_Y[2], 455, C_BTN_B, "按鈕 B", "音量、長按靜音")
+        button(s, PIN_Y[1], PIN_Y[1], 455, C_BTN, "左手拇指按鈕", "播放／暫停、切歌")
+    else:
+        button(s, PIN_Y[1], PIN_Y[1], 455, C_BTN, "右手拇指按鈕", "音量、長按靜音")
     ws2812(s, PIN_Y[3])
     drv2605(s, PIN_Y[4], PIN_Y[5])
     battery(s)
@@ -242,7 +242,7 @@ def make(side: str):
         "ESP32 DevKit 腳位對照見 firmware/README.md",
     ]
     if not left:
-        items[1] = "右手不接按鈕；其他接法與左手完全相同"
+        items[1] = "接法與左手相同；按鈕事件經 ESP-NOW 交給左手"
     notes(s, items)
     legend(s, 735, 640)
     (OUT / f"wiring_{side}.svg").write_text(s.render(), encoding="utf-8")

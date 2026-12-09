@@ -1,8 +1,8 @@
 // 機車用觸覺輔助手套：左手（主控）韌體
 //
-// - BLE HID：拇指按鈕 → 手機媒體鍵（播放／暫停、上下首、音量）
+// - BLE HID：左右手各一顆拇指按鈕 → 手機媒體鍵（左手：播放／暫停、上下首；右手：音量）
 // - BLE 手套服務：接收 App 的導航指令 → 震動（DRV2605L＋LRA）＋燈號（WS2812B）
-// - ESP-NOW：把導航指令轉給右手
+// - ESP-NOW：把導航指令轉給右手；收右手的按鈕事件
 //
 // 協定：docs/ble-protocol.md；腳位與參數：config.h
 // 板子：XIAO ESP32C3 或 ESP32 DevKit（esp32 Arduino core 3.x / 4.x）
@@ -10,6 +10,7 @@
 // 沒有手機也能測試：序列埠（115200）輸入
 //   nav <stage> <hand> [distance]   例：nav 2 1 120 → 左手「接近路口」120 m
 //   phone <0|1|2>                   手機狀態：0 一般、1 來電、2 通話中
+//   btn <L|R> <1|2|3|L>             模擬按鈕，例：btn R 2 → 右手按兩下（音量−）
 //   status                          顯示目前狀態
 
 #include <Arduino.h>
@@ -26,8 +27,7 @@
 Haptics haptics;
 Leds leds;
 CuePlayer cue(proto::HAND_LEFT, haptics, leds, LINK_TIMEOUT_MS);
-ClickButton btnA(PIN_BTN_A);
-ClickButton btnB(PIN_BTN_B);
+ClickButton button(PIN_BTN);
 
 uint8_t phoneState = proto::PHONE_IDLE;
 uint8_t batteryPercent = proto::BATTERY_UNKNOWN;
@@ -60,25 +60,39 @@ void handlePacket(const uint8_t* data, size_t len, uint32_t now) {
   }
 }
 
+void onButton(uint8_t hand, uint8_t ev);
+
+// 右手經 ESP-NOW 送來的封包（目前只有按鈕事件）。右手同一序號會連送幾次，這裡去重。
+void handleRightPacket(const uint8_t* data, size_t len, uint32_t now) {
+  if (len < proto::BUTTON_LEN || data[0] != proto::TYPE_BUTTON) return;
+  static int lastSeq = -1;
+  static uint32_t lastAt = 0;
+  if (data[1] == lastSeq && now - lastAt < 1000) return;
+  lastSeq = data[1];
+  lastAt = now;
+  uint8_t ev = data[2];
+  if ((ev >= 1 && ev <= 3) || ev == ClickButton::LONG) onButton(proto::BUTTON_RIGHT, ev);
+}
+
 // ---------------------------------------------------------------- 按鈕
 
-void buttonTick() {
+void buttonTick() {  // 只在左手震；右手按鈕的回饋由右手自己震
   // 沒有導航提示時才給輕震回饋，避免打斷轉彎提示
   static const HapticSegment tick[] = {{40, HAPTIC_TICK_STRENGTH}};
   if (cue.stage() == proto::STAGE_IDLE && !haptics.playing()) haptics.play(tick, 1, false);
 }
 
-// 按鈕對應（提案「設定狀態機：聽音樂／來電＋按下的次數」）
-//   一般：A×1 播放/暫停、A×2 下一首、A×3 上一首；B×1 音量+、B×2 音量−、B 長按 靜音
-//   來電／通話中：A×1 播放/暫停鍵（多數 Android 會接聽／掛斷，需實測）；B×1/×2 音量；其他不動作，避免誤切歌
-void onButton(uint8_t button, uint8_t ev) {
-  uint8_t code = (uint8_t)((button << 4) | ev);
+// 按鈕對應（提案「設定狀態機：聽音樂／來電＋按下的次數」），左右手各一顆
+//   一般：左×1 播放/暫停、左×2 下一首、左×3 上一首；右×1 音量+、右×2 音量−、右 長按 靜音
+//   來電／通話中：左×1 播放/暫停鍵（多數 Android 會接聽／掛斷，需實測）；右×1/×2 音量；其他不動作，避免誤切歌
+void onButton(uint8_t hand, uint8_t ev) {
+  uint8_t code = (uint8_t)((hand << 4) | ev);
   buttonEventSeq++;
   ble_link::sendStatus(batteryPercent, buttonEventSeq, code);  // App 也收得到，可自行處理（例如接電話）
 
   uint16_t key = 0;
   bool inCall = phoneState == proto::PHONE_RINGING || phoneState == proto::PHONE_IN_CALL;
-  if (button == 1) {
+  if (hand == proto::BUTTON_LEFT) {
     if (ev == 1) key = ble_link::KEY_PLAY_PAUSE;
     else if (ev == 2 && !inCall) key = ble_link::KEY_NEXT;
     else if (ev == 3 && !inCall) key = ble_link::KEY_PREV;
@@ -88,11 +102,11 @@ void onButton(uint8_t button, uint8_t ev) {
     else if (ev == ClickButton::LONG && !inCall) key = ble_link::KEY_MUTE;
   }
 
-  Serial.printf("[按鈕] %c %s → 0x%04X\n", button == 1 ? 'A' : 'B',
+  Serial.printf("[按鈕] %s %s → 0x%04X\n", hand == proto::BUTTON_LEFT ? "左手" : "右手",
                 ev == ClickButton::LONG ? "長按" : (ev == 1 ? "×1" : ev == 2 ? "×2" : "×3"), key);
   if (key != 0) {
     ble_link::tapMediaKey(key);
-    buttonTick();
+    if (hand == proto::BUTTON_LEFT) buttonTick();
   }
 }
 
@@ -127,6 +141,7 @@ void handleSerial(uint32_t now) {
     n = 0;
 
     unsigned stage = 0, hand = 0, dist = proto::DIST_UNKNOWN, ps = 0;
+    char side = 0, count = 0;
     static uint8_t testId = 100;
     if (sscanf(line, "nav %u %u %u", &stage, &hand, &dist) >= 2) {
       uint8_t pkt[proto::NAV_LEN] = {proto::TYPE_NAV, 0, (uint8_t)stage, 0, (uint8_t)(dist & 0xFF),
@@ -135,11 +150,14 @@ void handleSerial(uint32_t now) {
     } else if (sscanf(line, "phone %u", &ps) == 1) {
       uint8_t pkt[proto::PHONE_LEN] = {proto::TYPE_PHONE, (uint8_t)ps};
       handlePacket(pkt, sizeof(pkt), now);
+    } else if (sscanf(line, "btn %c %c", &side, &count) == 2 && strchr("LlRr", side) && strchr("123Ll", count)) {
+      uint8_t ev = (count == 'L' || count == 'l') ? ClickButton::LONG : (uint8_t)(count - '0');
+      onButton((side == 'L' || side == 'l') ? proto::BUTTON_LEFT : proto::BUTTON_RIGHT, ev);
     } else if (strcmp(line, "status") == 0) {
       Serial.printf("BLE=%s 提示階段=%u 手機=%u 電量=%u DRV2605L=%s\n", ble_link::connected() ? "已連線" : "未連線",
                     cue.stage(), phoneState, batteryPercent, haptics.hasDriver() ? "有" : "無");
     } else if (line[0] != 0) {
-      Serial.println("指令：nav <stage> <hand> [dist] | phone <0|1|2> | status");
+      Serial.println("指令：nav <stage> <hand> [dist] | phone <0|1|2> | btn <L|R> <1|2|3|L> | status");
     }
   }
 }
@@ -154,8 +172,7 @@ void setup() {
   leds.begin(PIN_LED, NUM_LEDS, LED_BRIGHTNESS);
   leds.solid(colors::WHITE);  // 開機白燈
   haptics.begin(PIN_SDA, PIN_SCL, HAPTIC_PWM_PIN);
-  btnA.begin();
-  btnB.begin();
+  button.begin();
 
   ble_link::begin(GLOVE_NAME);
   espnow_link::begin(ESPNOW_CHANNEL, RIGHT_GLOVE_MAC, GLOVE_PAIR_ID);
@@ -175,6 +192,8 @@ void loop() {
 
   ble_link::Packet p;
   while (ble_link::poll(p)) handlePacket(p.data, p.len, now);
+  espnow_link::Packet rp;
+  while (espnow_link::poll(rp)) handleRightPacket(rp.data, rp.len, now);
   handleSerial(now);
 
   bool connected = ble_link::connected();
@@ -190,10 +209,8 @@ void loop() {
   haptics.update(now);
   leds.update(now);
 
-  uint8_t ev = btnA.update(now);
-  if (ev != ClickButton::NONE) onButton(1, ev);
-  ev = btnB.update(now);
-  if (ev != ClickButton::NONE) onButton(2, ev);
+  uint8_t ev = button.update(now);
+  if (ev != ClickButton::NONE) onButton(proto::BUTTON_LEFT, ev);
 
   if (BATTERY_ENABLED && now - lastBatteryReport >= BATTERY_REPORT_MS) {
     lastBatteryReport = now;

@@ -62,9 +62,9 @@ fun AboutScreen() {
                 Eyebrow("系統架構")
                 ArchBox("手機（Android）", "本 App：讀取 Google Maps 導航通知", Brand.Amber)
                 ArchArrow("BLE：轉彎方向＋距離 ／ 媒體鍵")
-                ArchBox("左手手套（主控）", "ESP32：拇指按鈕、震動、燈號", Brand.AmberDeep)
+                ArchBox("左手手套（主控）", "ESP32：BLE 主控、播放按鈕、震動、燈號", Brand.AmberDeep)
                 ArchArrow("ESP-NOW：提示指令")
-                ArchBox("右手手套", "ESP32-C3：握油門，只負責提示", Brand.AmberDeep)
+                ArchBox("右手手套", "ESP32-C3：震動、燈號、音量按鈕", Brand.AmberDeep)
             }
         }
         item {

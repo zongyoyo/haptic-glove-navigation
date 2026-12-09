@@ -11,23 +11,21 @@
 // ESP-NOW 頻道：左右手要一致（1–13）
 #define ESPNOW_CHANNEL 1
 
-// 右手 MAC 位址。全 0xFF 代表廣播（右手韌體用 GLOVE_PAIR_ID 過濾）；
-// 知道右手 MAC 後填進來改成單播，可靠度較高（有 MAC 層重送）。
+// 右手 MAC 位址。全 0xFF 代表廣播（右手韌體用 GLOVE_PAIR_ID 過濾），並接受任何來源的右手按鈕事件；
+// 知道右手 MAC 後填進來改成單播，可靠度較高（有 MAC 層重送），也只會收這隻右手的按鈕。
 static const uint8_t RIGHT_GLOVE_MAC[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 
 // ---------------- 腳位 ----------------
 #if defined(CONFIG_IDF_TARGET_ESP32C3)
 // Seeed XIAO ESP32C3（材料表的板子）
-#define PIN_BTN_A 3    // D1：拇指按鈕 A（播放／曲目）
-#define PIN_BTN_B 4    // D2：拇指按鈕 B（音量）
+#define PIN_BTN 3      // D1：左手拇指按鈕（播放／曲目）
 #define PIN_LED 5      // D3：WS2812B DIN
 #define PIN_SDA 6      // D4：DRV2605L SDA
 #define PIN_SCL 7      // D5：DRV2605L SCL
 #define PIN_BATTERY 2  // D0/A0：電池電壓（經 1:2 分壓）
 #else
 // 一般 ESP32 DevKit（課堂用板）
-#define PIN_BTN_A 32
-#define PIN_BTN_B 33
+#define PIN_BTN 32
 #define PIN_LED 25
 #define PIN_SDA 21
 #define PIN_SCL 22

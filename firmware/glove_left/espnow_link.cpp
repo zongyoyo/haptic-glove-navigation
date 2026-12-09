@@ -4,6 +4,8 @@
 #include <WiFi.h>
 #include <esp_now.h>
 #include <esp_wifi.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
 #include <string.h>
 
 #include "protocol.h"
@@ -12,12 +14,34 @@ namespace espnow_link {
 namespace {
 bool ready = false;
 uint8_t peer[6];
+bool peerIsBroadcast = true;
 uint8_t pair = 0;
+QueueHandle_t queue = nullptr;
+
+// 在 Wi-Fi 工作執行緒裡呼叫：只檢查與複製，不做其他事
+void onReceive(const esp_now_recv_info_t* info, const uint8_t* data, int len) {
+  if (len < (int)proto::NOW_HEADER_LEN + 1 || data[0] != proto::NOW_MAGIC0 || data[1] != proto::NOW_MAGIC1 ||
+      data[2] != pair) {
+    return;
+  }
+  if (!peerIsBroadcast && memcmp(info->src_addr, peer, 6) != 0) return;  // 填了右手 MAC 就只收它
+  Packet p;
+  size_t n = (size_t)len - proto::NOW_HEADER_LEN;
+  if (n > sizeof(p.data)) n = sizeof(p.data);
+  memcpy(p.data, data + proto::NOW_HEADER_LEN, n);
+  p.len = (uint8_t)n;
+  xQueueSend(queue, &p, 0);
+}
 }  // namespace
 
 bool begin(uint8_t channel, const uint8_t peerMac[6], uint8_t pairId) {
   memcpy(peer, peerMac, 6);
+  peerIsBroadcast = true;
+  for (int i = 0; i < 6; i++) {
+    if (peer[i] != 0xFF) peerIsBroadcast = false;
+  }
   pair = pairId;
+  queue = xQueueCreate(8, sizeof(Packet));
 
   // ESP-NOW 需要 Wi-Fi 開在 STA 模式（不用連線到基地台）。
   // 和 BLE 共存時必須保持 Wi-Fi 省電模式（預設值），不要呼叫 WiFi.setSleep(false)。
@@ -38,6 +62,7 @@ bool begin(uint8_t channel, const uint8_t peerMac[6], uint8_t pairId) {
     Serial.println("[ESP-NOW] 加入右手失敗");
     return false;
   }
+  esp_now_register_recv_cb(onReceive);
   Serial.printf("[ESP-NOW] 就緒，頻道 %u，本機 MAC %s\n", channel, WiFi.macAddress().c_str());
   ready = true;
   return true;
@@ -52,6 +77,10 @@ bool forward(const uint8_t* packet, size_t len) {
   frame[2] = pair;
   memcpy(frame + proto::NOW_HEADER_LEN, packet, len);
   return esp_now_send(peer, frame, proto::NOW_HEADER_LEN + len) == ESP_OK;
+}
+
+bool poll(Packet& out) {
+  return queue != nullptr && xQueueReceive(queue, &out, 0) == pdTRUE;
 }
 
 }  // namespace espnow_link

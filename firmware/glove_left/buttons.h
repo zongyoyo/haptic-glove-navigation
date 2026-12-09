@@ -1,4 +1,5 @@
-// 拇指按鈕：去彈跳＋連按次數（1–3 下）＋長按偵測。
+// 【左右手共用檔】只在 glove_left 修改，改完執行 firmware/sync-shared.ps1 複製到 glove_right。
+// 拇指按鈕（每隻手一顆）：去彈跳＋連按次數（1–3 下）＋長按偵測。
 #pragma once
 #include <stdint.h>
 

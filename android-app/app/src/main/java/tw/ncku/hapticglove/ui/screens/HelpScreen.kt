@@ -114,21 +114,21 @@ fun HelpScreen(onOpen: (Screen) -> Unit) {
 
         // ---- 按鈕 ----
         item {
-            SectionHeader("左手拇指按鈕", "不放開把手就能控制音樂", modifier = Modifier.padding(top = 10.dp))
+            SectionHeader("拇指按鈕", "左右手各一顆，不放開把手就能控制音樂", modifier = Modifier.padding(top = 10.dp))
         }
         item {
             AppCard {
-                Eyebrow("按鈕 A")
+                Eyebrow("左手按鈕")
                 KeyValueRow("按 1 下", "播放／暫停")
                 KeyValueRow("按 2 下", "下一首")
                 KeyValueRow("按 3 下", "上一首")
                 HorizontalDivider(color = AppTheme.extra.cardBorder)
-                Eyebrow("按鈕 B")
+                Eyebrow("右手按鈕")
                 KeyValueRow("按 1 下", "音量＋")
                 KeyValueRow("按 2 下", "音量－")
                 KeyValueRow("長按", "靜音")
                 HorizontalDivider(color = AppTheme.extra.cardBorder)
-                Text("按下時手套會輕震一下確認。來電時按 A 一下可接聽（依手機而定）；通話中不會切歌，避免誤觸。",
+                Text("按下時該隻手套會輕震一下確認。來電時按左手一下可接聽（依手機而定）；通話中不會切歌，避免誤觸。",
                     style = MaterialTheme.typography.bodySmall, color = AppTheme.extra.muted)
             }
         }

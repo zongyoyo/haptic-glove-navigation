@@ -5,7 +5,7 @@
 #   .\firmware\sync-shared.ps1 -Check   只檢查兩邊是否一致（不一致時結束碼為 1）
 param([switch]$Check)
 
-$shared = @('protocol.h', 'haptics.h', 'haptics.cpp', 'leds.h', 'leds.cpp', 'cue_player.h', 'cue_player.cpp')
+$shared = @('protocol.h', 'haptics.h', 'haptics.cpp', 'leds.h', 'leds.cpp', 'cue_player.h', 'cue_player.cpp', 'buttons.h', 'buttons.cpp')
 $src = Join-Path $PSScriptRoot 'glove_left'
 $dst = Join-Path $PSScriptRoot 'glove_right'
 

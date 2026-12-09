@@ -58,6 +58,14 @@ bool begin(uint8_t channel, const uint8_t allowedMac[6], uint8_t pairId) {
     return false;
   }
   esp_now_register_recv_cb(onReceive);
+
+  // 按鈕事件要送回左手：把左手（或廣播位址）加為 peer
+  esp_now_peer_info_t info = {};
+  memcpy(info.peer_addr, allowed, 6);
+  info.channel = channel;
+  info.ifidx = WIFI_IF_STA;
+  info.encrypt = false;
+  if (esp_now_add_peer(&info) != ESP_OK) Serial.println("[ESP-NOW] 加入左手失敗，按鈕事件送不出去");
   Serial.printf("[ESP-NOW] 就緒，頻道 %u，配對編號 %u，%s\n", channel, pairId,
                 anySender ? "接受任何來源" : "只接受指定的左手 MAC");
   return true;
@@ -65,6 +73,21 @@ bool begin(uint8_t channel, const uint8_t allowedMac[6], uint8_t pairId) {
 
 bool poll(Packet& out) {
   return queue != nullptr && xQueueReceive(queue, &out, 0) == pdTRUE;
+}
+
+bool sendButton(uint8_t event) {
+  static uint8_t seq = 0;
+  seq++;
+  uint8_t frame[proto::NOW_HEADER_LEN + proto::BUTTON_LEN] = {proto::NOW_MAGIC0, proto::NOW_MAGIC1, pair,
+                                                               proto::TYPE_BUTTON, seq, event};
+  // 單播有 MAC 層重送，送一次就好；廣播沒有，連送 3 次（左手用序號去重）
+  int copies = anySender ? 3 : 1;
+  bool ok = false;
+  for (int i = 0; i < copies; i++) {
+    if (esp_now_send(allowed, frame, sizeof(frame)) == ESP_OK) ok = true;
+    if (i + 1 < copies) delay(4);
+  }
+  return ok;
 }
 
 uint32_t rejectedCount() {
