@@ -58,6 +58,8 @@ object GloveController {
 
     private var seq = 0
     private var simJob: Job? = null
+    /** 模擬偏離持續到這個時間點（elapsedRealtime）；期間模擬路線暫停。 */
+    private var simOffRouteUntil = 0L
     private var manual: GloveCommand? = null
     private var manualUntil = 0L
     private var testManeuverId = 200
@@ -116,10 +118,22 @@ object GloveController {
         engine.reset()
         val route = SimRoute.demo(_simSpeedKmh.value.toDouble())
         _simRunning.value = true
+        simOffRouteUntil = 0L
         simJob = scope.launch {
             val start = SystemClock.elapsedRealtime()
+            var last = start
+            var pausedMs = 0L
             while (isActive) {
-                val event = route.eventAt(SystemClock.elapsedRealtime() - start)
+                val now = SystemClock.elapsedRealtime()
+                val dt = now - last
+                last = now
+                if (now < simOffRouteUntil) {
+                    // 偏離中：路線時間暫停、不送新的轉彎，讓手套完整播完偏離提示（心跳會持續重送偏離狀態）
+                    pausedMs += dt
+                    delay(SIM_TICK_MS)
+                    continue
+                }
+                val event = route.eventAt(now - start - pausedMs)
                 NavHub.publish(event, NavSource.SIM)
                 if (event == NavEvent.Arrived) {
                     delay(4000)
@@ -140,8 +154,13 @@ object GloveController {
         _simRunning.value = false
     }
 
-    /** 模擬偏離路線（只在模擬模式有效）。 */
+    /**
+     * 模擬偏離路線（只在模擬進行中有效）：維持偏離狀態 [SIM_OFF_ROUTE_MS]，
+     * 像 Google Maps 重新規劃路線需要幾秒，之後從原本的位置繼續路線。
+     */
     fun simulateOffRoute() {
+        if (simJob?.isActive != true) return
+        simOffRouteUntil = SystemClock.elapsedRealtime() + SIM_OFF_ROUTE_MS
         NavHub.publish(NavEvent.Rerouting, NavSource.SIM)
     }
 
@@ -180,5 +199,6 @@ object GloveController {
 
     private const val KEY_LAST_ADDRESS = "last_address"
     private const val SIM_TICK_MS = 500L
+    private const val SIM_OFF_ROUTE_MS = 3000L
     private const val TEST_HOLD_MS = 4000L
 }
