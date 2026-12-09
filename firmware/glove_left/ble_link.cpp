@@ -101,17 +101,9 @@ void begin(const char* name) {
   BLEServer* server = BLEDevice::createServer();
   server->setCallbacks(new ServerCallbacks());
 
-  // ---- HID ----
-  hid = new BLEHIDDevice(server);
-  hid->manufacturer()->setValue("NCKU Group 9");
-  hid->pnp(0x02, 0x303A, 0x4001, 0x0100);  // USB-IF vendor source, Espressif VID
-  hid->hidInfo(0x00, 0x01);
-  hid->reportMap((uint8_t*)kReportMap, sizeof(kReportMap));
-  mediaInput = hid->inputReport(1);
-  hid->setBatteryLevel(100);
-  hid->startServices();
-
   // ---- 手套服務 ----
+  // 一定要在 hid->startServices() 之前建立：NimBLE（ESP32-C3）的 startServices() 會呼叫 server->start()，
+  // 之後才建立的服務不會被註冊，手機就會「已連線但找不到手套服務」。
   BLEService* glove = server->createService(proto::SERVICE_UUID);
   BLECharacteristic* cmd = glove->createCharacteristic(
       proto::CMD_CHAR_UUID, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
@@ -125,6 +117,16 @@ void begin(const char* name) {
   uint8_t initial[proto::STATUS_LEN] = {proto::STATUS_VERSION, proto::BATTERY_UNKNOWN, 0, 0};
   statusChar->setValue(initial, sizeof(initial));
   glove->start();
+
+  // ---- HID ----
+  hid = new BLEHIDDevice(server);
+  hid->manufacturer()->setValue("NCKU Group 9");
+  hid->pnp(0x02, 0x303A, 0x4001, 0x0100);  // USB-IF vendor source, Espressif VID
+  hid->hidInfo(0x00, 0x01);
+  hid->reportMap((uint8_t*)kReportMap, sizeof(kReportMap));
+  mediaInput = hid->inputReport(1);
+  hid->setBatteryLevel(100);
+  hid->startServices();  // 會啟動 GATT server，所有服務都要在這之前建立好
 
   // ---- 廣播 ----
   BLEAdvertising* adv = BLEDevice::getAdvertising();

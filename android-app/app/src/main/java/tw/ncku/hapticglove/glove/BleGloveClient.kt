@@ -62,6 +62,8 @@ class BleGloveClient(private val context: Context, private val scope: CoroutineS
     private var targetAddress: String? = null
     private var wantConnected = false
     private var reconnectJob: Job? = null
+    /** 這次連線是否已經清過 Android 的 GATT 快取（每次連線最多清一次）。 */
+    private var cacheRefreshed = false
 
     private var writeInFlightSince = 0L
     private var pending: ByteArray? = null
@@ -163,6 +165,7 @@ class BleGloveClient(private val context: Context, private val scope: CoroutineS
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
                 _state.value = _state.value.copy(status = Status.DISCOVERING, name = g.device.name)
+                cacheRefreshed = false
                 g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
                 g.discoverServices()
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
@@ -180,6 +183,17 @@ class BleGloveClient(private val context: Context, private val scope: CoroutineS
             val service = g.getService(serviceUuid)
             val cmd = service?.getCharacteristic(cmdUuid)
             if (cmd == null) {
+                // 已配對的裝置，Android 會沿用配對當時快取的服務清單；手套韌體更新後清單可能是舊的。
+                // 先清一次快取再重新探索，還是找不到才回報。
+                if (!cacheRefreshed && refreshGattCache(g)) {
+                    cacheRefreshed = true
+                    Log.i(TAG, "找不到手套服務，清除 GATT 快取後重新探索")
+                    scope.launch {
+                        delay(600)
+                        g.discoverServices()
+                    }
+                    return
+                }
                 Log.w(TAG, "找不到服務 ${GloveProtocol.SERVICE_UUID}")
                 _state.value = _state.value.copy(status = Status.NO_SERVICE)
                 return
@@ -217,6 +231,12 @@ class BleGloveClient(private val context: Context, private val scope: CoroutineS
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) onStatus(characteristic, characteristic.value ?: return)
         }
     }
+
+    /** 呼叫隱藏 API BluetoothGatt.refresh() 清除服務快取；不支援時回傳 false。 */
+    @SuppressLint("DiscouragedPrivateApi")
+    private fun refreshGattCache(g: BluetoothGatt): Boolean = runCatching {
+        g.javaClass.getMethod("refresh").invoke(g) as Boolean
+    }.getOrDefault(false)
 
     private fun enableNotify(g: BluetoothGatt, c: BluetoothGattCharacteristic): Boolean {
         if (!g.setCharacteristicNotification(c, true)) return false
