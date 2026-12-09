@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+<rect width="1120" height="780" fill="#F7F5F0"/>
+<text x="60.0" y="56.0" font-size="24" font-weight="900" fill="#1B1E22" text-anchor="start">手套機構配置：左右手整體（俯視，手背朝上）</text>
+<text x="60.0" y="84.0" font-size="13.5" font-weight="400" fill="#6B6760" text-anchor="start">主機盒在手背、按鈕座在食指第三指節（近節）的拇指側；右手是左手的鏡射。尺寸來源：docs/mechanical/make_layout.py</text>
+<polygon points="340.0,480.0 200.0,480.0 200.0,536.0 340.0,536.0" fill="#E7E1D6" opacity="1" stroke="#C9B8A3" stroke-width="1" stroke-linejoin="round"/>
+<rect x="184.0" y="312.0" width="44.0" height="140.0" rx="22.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5" transform="rotate(-42.0 206.0 444.0)"/>
+<polygon points="350.0,296.0 186.0,296.0 186.0,396.0 204.0,480.0 336.0,480.0 354.0,390.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="186.0,392.0 204.0,432.0" fill="none" stroke="#C9B8A3" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="311.0" y="162.0" width="30.0" height="166.0" rx="15.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<rect x="271.0" y="108.0" width="34.0" height="208.0" rx="17.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<rect x="229.0" y="92.0" width="38.0" height="220.0" rx="19.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<rect x="188.0" y="118.0" width="38.0" height="198.0" rx="19.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<polyline points="226.0,214.0 188.0,214.0" fill="none" stroke="#C9B8A3" stroke-width="1.2" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polyline points="354.0,300.0 186.0,300.0" fill="none" stroke="#C9B8A3" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4"/>
+<rect x="211.4" y="316.0" width="117.2" height="89.2" rx="8" fill="#C9CDD3" opacity="1" stroke="#8B929C" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="219.4" y="324.0" width="101.2" height="73.2" rx="7" fill="#1B1E22" opacity="1"/>
+<rect x="229.7" y="394.8" width="25.0" height="4.8" rx="2" fill="#9AA1AA" opacity="1"/>
+<circle cx="270.0" cy="387.2" r="6.0" fill="#F2A31B"/>
+<polyline points="219.4,340.6 207.4,332.6 185.0,316.0 182.8,310.0 187.2,304.8 182.8,299.6 187.2,294.4 182.8,289.2 185.0,280.0" fill="none" stroke="#E8711A" stroke-width="2.2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="172.0" y="248.0" width="17.0" height="32.0" rx="6.0" fill="#9A5300" opacity="1"/>
+<circle cx="172.0" cy="264.0" r="4.4" fill="#F2A31B"/>
+<text x="270.0" y="572.0" font-size="18" font-weight="900" fill="#1B1E22" text-anchor="middle">右手</text>
+<polygon points="570.0,480.0 710.0,480.0 710.0,536.0 570.0,536.0" fill="#E7E1D6" opacity="1" stroke="#C9B8A3" stroke-width="1" stroke-linejoin="round"/>
+<rect x="682.0" y="312.0" width="44.0" height="140.0" rx="22.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5" transform="rotate(42.0 704.0 444.0)"/>
+<polygon points="560.0,296.0 724.0,296.0 724.0,396.0 706.0,480.0 574.0,480.0 556.0,390.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="724.0,392.0 706.0,432.0" fill="none" stroke="#C9B8A3" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="569.0" y="162.0" width="30.0" height="166.0" rx="15.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<rect x="605.0" y="108.0" width="34.0" height="208.0" rx="17.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<rect x="643.0" y="92.0" width="38.0" height="220.0" rx="19.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<rect x="684.0" y="118.0" width="38.0" height="198.0" rx="19.0" fill="#EFE4D6" opacity="1" stroke="#C9B8A3" stroke-width="1.5"/>
+<polyline points="684.0,214.0 722.0,214.0" fill="none" stroke="#C9B8A3" stroke-width="1.2" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<polyline points="556.0,300.0 724.0,300.0" fill="none" stroke="#C9B8A3" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4"/>
+<rect x="581.4" y="316.0" width="117.2" height="89.2" rx="8" fill="#C9CDD3" opacity="1" stroke="#8B929C" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="589.4" y="324.0" width="101.2" height="73.2" rx="7" fill="#1B1E22" opacity="1"/>
+<rect x="655.3" y="394.8" width="25.0" height="4.8" rx="2" fill="#9AA1AA" opacity="1"/>
+<circle cx="640.0" cy="387.2" r="6.0" fill="#F2A31B"/>
+<polyline points="690.6,340.6 702.6,332.6 725.0,316.0 727.2,310.0 722.8,304.8 727.2,299.6 722.8,294.4 727.2,289.2 725.0,280.0" fill="none" stroke="#E8711A" stroke-width="2.2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="721.0" y="248.0" width="17.0" height="32.0" rx="6.0" fill="#9A5300" opacity="1"/>
+<circle cx="738.0" cy="264.0" r="4.4" fill="#F2A31B"/>
+<text x="640.0" y="572.0" font-size="18" font-weight="900" fill="#1B1E22" text-anchor="middle">左手（主模型）</text>
+<polyline points="455.0,120.0 455.0,700.0" fill="none" stroke="#9A5300" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="455.0" y="716.0" font-size="12.5" font-weight="700" fill="#9A5300" text-anchor="middle">鏡射面</text>
+<text x="455.0" y="733.0" font-size="11.5" font-weight="400" fill="#6B6760" text-anchor="middle">（SolidWorks：插入 → 鏡射零件）</text>
+<polyline points="589.4,419.2 690.6,419.2" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="589.4,414.2 589.4,424.2" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690.6,414.2 690.6,424.2" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="640.0" y="413.2" font-size="11.5" font-weight="600" fill="#6B6760" text-anchor="middle">50.6</text>
+<polyline points="573.4,324.0 573.4,397.2" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="568.4,324.0 578.4,324.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="568.4,397.2 578.4,397.2" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="565.4" y="364.6" font-size="11.5" font-weight="600" fill="#6B6760" text-anchor="end">36.6</text>
+<polyline points="573.4,300.0 573.4,324.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="568.4,300.0 578.4,300.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="568.4,324.0 578.4,324.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="565.4" y="316.0" font-size="11.5" font-weight="600" fill="#6B6760" text-anchor="end">12</text>
+<polyline points="751.0,264.0 751.0,304.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="746.0,264.0 756.0,264.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="746.0,304.0 756.0,304.0" fill="none" stroke="#6B6760" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="759.0" y="288.0" font-size="11.5" font-weight="600" fill="#6B6760" text-anchor="start">20</text>
+<rect x="800.0" y="130.0" width="280.0" height="530.0" rx="14" fill="#FFFFFF" opacity="1" stroke="#DDD8CE" stroke-width="1.5"/>
+<text x="820.0" y="162.0" font-size="15" font-weight="700" fill="#9A5300" text-anchor="start">圖例</text>
+<rect x="820.0" y="181.0" width="16.0" height="14.0" rx="3" fill="#1B1E22" opacity="1"/>
+<text x="846.0" y="192.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">主機盒（電子零件全部在內）</text>
+<rect x="820.0" y="209.0" width="16.0" height="14.0" rx="3" fill="#C9CDD3" opacity="1"/>
+<text x="846.0" y="220.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">TPU 底墊縫線邊</text>
+<rect x="820.0" y="237.0" width="16.0" height="14.0" rx="3" fill="#F2A31B" opacity="1"/>
+<text x="846.0" y="248.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">燈號導光窗（鏡射面上）</text>
+<rect x="820.0" y="265.0" width="16.0" height="14.0" rx="3" fill="#9AA1AA" opacity="1"/>
+<text x="846.0" y="276.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">USB-C 充電孔（朝手腕）</text>
+<rect x="820.0" y="293.0" width="16.0" height="14.0" rx="3" fill="#9A5300" opacity="1"/>
+<text x="846.0" y="304.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">按鈕座＋按鍵</text>
+<rect x="820.0" y="321.0" width="16.0" height="14.0" rx="3" fill="#E8711A" opacity="1"/>
+<text x="846.0" y="332.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">按鈕線（跨關節留 S 形餘長）</text>
+<text x="820.0" y="388.0" font-size="15" font-weight="700" fill="#9A5300" text-anchor="start">主要尺寸（mm）</text>
+<text x="820.0" y="418.0" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start">主機盒外形</text>
+<text x="1062.0" y="418.0" font-size="12.5" font-weight="700" fill="#1B1E22" text-anchor="end">50.6 × 36.6 × 16</text>
+<text x="820.0" y="443.0" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start">前緣到指根關節</text>
+<text x="1062.0" y="443.0" font-size="12.5" font-weight="700" fill="#1B1E22" text-anchor="end">12</text>
+<text x="820.0" y="468.0" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start">按鈕中心到指根關節</text>
+<text x="1062.0" y="468.0" font-size="12.5" font-weight="700" fill="#1B1E22" text-anchor="end">20</text>
+<text x="820.0" y="493.0" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start">按鈕座</text>
+<text x="1062.0" y="493.0" font-size="12.5" font-weight="700" fill="#1B1E22" text-anchor="end">16 × 12 × 8.5</text>
+<text x="820.0" y="518.0" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start">按壓方向往掌心傾斜</text>
+<text x="1062.0" y="518.0" font-size="12.5" font-weight="700" fill="#1B1E22" text-anchor="end">25°</text>
+<text x="820.0" y="543.0" font-size="12.5" font-weight="400" fill="#6B6760" text-anchor="start">參考掌寬／手背長</text>
+<text x="1062.0" y="543.0" font-size="12.5" font-weight="700" fill="#1B1E22" text-anchor="end">84／90</text>
+<text x="820.0" y="578.0" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">手部尺寸是成人參考值，</text>
+<text x="820.0" y="598.0" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">實際以組員的手與手套量測為準，</text>
+<text x="820.0" y="618.0" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">改 make_layout.py 的 P 後重新產生。</text>
+</svg>
