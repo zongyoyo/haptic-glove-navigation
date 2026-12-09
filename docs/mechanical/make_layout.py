@@ -37,6 +37,7 @@ P = {
     "IN_W": 47.0,            # 內部 X
     "IN_L": 33.0,            # 內部 Z
     "WALL": 1.8,             # 側壁
+    "INNER_R": 0.6,          # 內腔圓角（XIAO 貼手腕側內壁、離拇指側只有 0.7 mm，必須 ≤ 0.7）
     "PAD_T": 1.5,            # TPU 底墊（貼手）
     "BASE_T": 1.2,           # 底殼
     "FOAM_T": 0.5,           # 電池與板子之間的絕緣泡棉
@@ -77,7 +78,8 @@ HX, HZ = P["IN_W"] / 2, P["IN_L"] / 2
 LAYOUT = {
     # 上層（板子）
     "XIAO": (5.0, 5.0 + P["XIAO_W"], HZ - P["XIAO_L"], HZ),            # USB-C 朝手腕、貼內壁
-    "DRV": (-HX + 0.2, -HX + 0.2 + P["DRV_L"], HZ - P["DRV_W"] - 3.2, HZ - 3.2),
+    # DRV2605L 轉 90°（20.3 沿手長方向），和 XIAO 對稱、避開 WS2812B 與天線區，正好在 LRA 上方
+    "DRV": (-(5.0 + P["DRV_W"]), -5.0, HZ - 0.7 - P["DRV_L"], HZ - 0.7),
     "LED": (-P["LED_PCB"] / 2, P["LED_PCB"] / 2, HZ - P["LED_PCB"], HZ),  # 在鏡射面上
     "ANT": (-20.0, 20.0, -HZ + 0.5, -HZ + 8.5),                        # 天線貼上殼內側（前半）
     # 下層
@@ -314,7 +316,7 @@ def make_housing():
     a = q(-ow / 2, -ol / 2)
     s.rect(a[0], a[1], ow * k, ol * k, "#FFFFFF", INK, rx=4 * k, sw=2)
     a = q(-HX, -HZ)
-    s.rect(a[0], a[1], P["IN_W"] * k, P["IN_L"] * k, "none", "#B8B2A6", rx=2 * k, sw=1, dash="4 3")
+    s.rect(a[0], a[1], P["IN_W"] * k, P["IN_L"] * k, "none", "#B8B2A6", rx=P["INNER_R"] * k, sw=1, dash="4 3")
     # 下層
     x0, x1, z0, z1 = LAYOUT["BAT"]
     a = q(x0, z0)

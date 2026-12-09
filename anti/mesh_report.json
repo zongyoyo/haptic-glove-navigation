@@ -1,0 +1,362 @@
+[
+  {
+    "name": "L_01_tpu_base_pad",
+    "verts": 7854,
+    "tris": 15772,
+    "volume_mm3": 7811.28,
+    "size_mm": [
+      69.6,
+      46.6,
+      11.07
+    ],
+    "bounds_min": [
+      -34.8,
+      -23.3,
+      0.0
+    ],
+    "bounds_max": [
+      34.8,
+      23.3,
+      11.07
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "L_01b_tpu_base_pad_flat",
+    "verts": 860,
+    "tris": 1784,
+    "volume_mm3": 4552.59,
+    "size_mm": [
+      69.6,
+      46.6,
+      3.1
+    ],
+    "bounds_min": [
+      -34.8,
+      -23.3,
+      0.0
+    ],
+    "bounds_max": [
+      34.8,
+      23.3,
+      3.1
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "L_02_housing_bottom",
+    "verts": 1190,
+    "tris": 2336,
+    "volume_mm3": 5176.36,
+    "size_mm": [
+      59.6,
+      41.1,
+      8.55
+    ],
+    "bounds_min": [
+      -29.8,
+      -18.3,
+      0.0
+    ],
+    "bounds_max": [
+      29.8,
+      22.8,
+      8.55
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "L_03_housing_top",
+    "verts": 1716,
+    "tris": 3408,
+    "volume_mm3": 4909.18,
+    "size_mm": [
+      59.6,
+      41.1,
+      6.8
+    ],
+    "bounds_min": [
+      -29.8,
+      -22.8,
+      0.0
+    ],
+    "bounds_max": [
+      29.8,
+      18.3,
+      6.8
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "L_04_button_pod_base",
+    "verts": 3482,
+    "tris": 6980,
+    "volume_mm3": 1224.14,
+    "size_mm": [
+      12.44,
+      18.4,
+      17.0
+    ],
+    "bounds_min": [
+      -5.24,
+      -9.2,
+      0.0
+    ],
+    "bounds_max": [
+      7.2,
+      9.2,
+      17.0
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "R_01_tpu_base_pad",
+    "verts": 7854,
+    "tris": 15772,
+    "volume_mm3": 7811.28,
+    "size_mm": [
+      69.6,
+      46.6,
+      11.07
+    ],
+    "bounds_min": [
+      -34.8,
+      -23.3,
+      0.0
+    ],
+    "bounds_max": [
+      34.8,
+      23.3,
+      11.07
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "R_01b_tpu_base_pad_flat",
+    "verts": 860,
+    "tris": 1784,
+    "volume_mm3": 4552.59,
+    "size_mm": [
+      69.6,
+      46.6,
+      3.1
+    ],
+    "bounds_min": [
+      -34.8,
+      -23.3,
+      0.0
+    ],
+    "bounds_max": [
+      34.8,
+      23.3,
+      3.1
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "R_02_housing_bottom",
+    "verts": 1190,
+    "tris": 2336,
+    "volume_mm3": 5176.36,
+    "size_mm": [
+      59.6,
+      41.1,
+      8.55
+    ],
+    "bounds_min": [
+      -29.8,
+      -18.3,
+      0.0
+    ],
+    "bounds_max": [
+      29.8,
+      22.8,
+      8.55
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "R_03_housing_top",
+    "verts": 1716,
+    "tris": 3408,
+    "volume_mm3": 4909.18,
+    "size_mm": [
+      59.6,
+      41.1,
+      6.8
+    ],
+    "bounds_min": [
+      -29.8,
+      -22.8,
+      0.0
+    ],
+    "bounds_max": [
+      29.8,
+      18.3,
+      6.8
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "R_04_button_pod_base",
+    "verts": 3482,
+    "tris": 6980,
+    "volume_mm3": 1224.14,
+    "size_mm": [
+      12.44,
+      18.4,
+      17.0
+    ],
+    "bounds_min": [
+      -5.24,
+      -9.2,
+      0.0
+    ],
+    "bounds_max": [
+      7.2,
+      9.2,
+      17.0
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "C_05_button_cap",
+    "verts": 394,
+    "tris": 772,
+    "volume_mm3": 247.37,
+    "size_mm": [
+      11.7,
+      9.0,
+      4.1
+    ],
+    "bounds_min": [
+      -5.85,
+      -4.5,
+      0.0
+    ],
+    "bounds_max": [
+      5.85,
+      4.5,
+      4.1
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "C_06_button_pod_bezel",
+    "verts": 288,
+    "tris": 576,
+    "volume_mm3": 326.31,
+    "size_mm": [
+      16.0,
+      12.0,
+      3.15
+    ],
+    "bounds_min": [
+      -8.0,
+      -6.0,
+      0.0
+    ],
+    "bounds_max": [
+      8.0,
+      6.0,
+      3.15
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "C_07_led_diffuser",
+    "verts": 242,
+    "tris": 480,
+    "volume_mm3": 75.69,
+    "size_mm": [
+      7.5,
+      7.5,
+      2.58
+    ],
+    "bounds_min": [
+      -3.75,
+      -3.75,
+      0.0
+    ],
+    "bounds_max": [
+      3.75,
+      3.75,
+      2.58
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "C_08_cable_grommet",
+    "verts": 288,
+    "tris": 576,
+    "volume_mm3": 160.88,
+    "size_mm": [
+      6.0,
+      6.0,
+      10.5
+    ],
+    "bounds_min": [
+      -3.0,
+      -3.0,
+      0.0
+    ],
+    "bounds_max": [
+      3.0,
+      3.0,
+      10.5
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  },
+  {
+    "name": "C_09_knuckle_cable_clip",
+    "verts": 140,
+    "tris": 276,
+    "volume_mm3": 164.78,
+    "size_mm": [
+      14.0,
+      8.0,
+      3.65
+    ],
+    "bounds_min": [
+      -7.0,
+      -4.0,
+      0.0
+    ],
+    "bounds_max": [
+      7.0,
+      4.0,
+      3.65
+    ],
+    "duplicate_half_edges": 0,
+    "boundary_half_edges": 0,
+    "watertight": true
+  }
+]
