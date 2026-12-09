@@ -15,7 +15,7 @@
 <rect x="211.4" y="316.0" width="117.2" height="89.2" rx="8" fill="#C9CDD3" opacity="1" stroke="#8B929C" stroke-width="1" stroke-dasharray="3 3"/>
 <rect x="219.4" y="324.0" width="101.2" height="73.2" rx="7" fill="#1B1E22" opacity="1"/>
 <rect x="229.7" y="394.8" width="25.0" height="4.8" rx="2" fill="#9AA1AA" opacity="1"/>
-<circle cx="270.0" cy="387.2" r="6.0" fill="#F2A31B"/>
+<circle cx="276.0" cy="381.6" r="6.0" fill="#F2A31B"/>
 <polyline points="219.4,340.6 207.4,332.6 185.0,316.0 182.8,310.0 187.2,304.8 182.8,299.6 187.2,294.4 182.8,289.2 185.0,280.0" fill="none" stroke="#E8711A" stroke-width="2.2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="172.0" y="248.0" width="17.0" height="32.0" rx="6.0" fill="#9A5300" opacity="1"/>
 <circle cx="172.0" cy="264.0" r="4.4" fill="#F2A31B"/>
@@ -33,7 +33,7 @@
 <rect x="581.4" y="316.0" width="117.2" height="89.2" rx="8" fill="#C9CDD3" opacity="1" stroke="#8B929C" stroke-width="1" stroke-dasharray="3 3"/>
 <rect x="589.4" y="324.0" width="101.2" height="73.2" rx="7" fill="#1B1E22" opacity="1"/>
 <rect x="655.3" y="394.8" width="25.0" height="4.8" rx="2" fill="#9AA1AA" opacity="1"/>
-<circle cx="640.0" cy="387.2" r="6.0" fill="#F2A31B"/>
+<circle cx="634.0" cy="381.6" r="6.0" fill="#F2A31B"/>
 <polyline points="690.6,340.6 702.6,332.6 725.0,316.0 727.2,310.0 722.8,304.8 727.2,299.6 722.8,294.4 727.2,289.2 725.0,280.0" fill="none" stroke="#E8711A" stroke-width="2.2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="721.0" y="248.0" width="17.0" height="32.0" rx="6.0" fill="#9A5300" opacity="1"/>
 <circle cx="738.0" cy="264.0" r="4.4" fill="#F2A31B"/>
@@ -64,7 +64,7 @@
 <rect x="820.0" y="209.0" width="16.0" height="14.0" rx="3" fill="#C9CDD3" opacity="1"/>
 <text x="846.0" y="220.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">TPU 底墊縫線邊</text>
 <rect x="820.0" y="237.0" width="16.0" height="14.0" rx="3" fill="#F2A31B" opacity="1"/>
-<text x="846.0" y="248.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">燈號導光窗（鏡射面上）</text>
+<text x="846.0" y="248.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">燈號導光窗（靠手腕、偏小指側）</text>
 <rect x="820.0" y="265.0" width="16.0" height="14.0" rx="3" fill="#9AA1AA" opacity="1"/>
 <text x="846.0" y="276.0" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">USB-C 充電孔（朝手腕）</text>
 <rect x="820.0" y="293.0" width="16.0" height="14.0" rx="3" fill="#9A5300" opacity="1"/>

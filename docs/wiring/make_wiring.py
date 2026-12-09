@@ -25,7 +25,31 @@ C_LED = "#7C3AED"
 C_SDA = "#2563EB"
 C_SCL = "#059669"
 
-W, H = 1120, 760
+W, H = 1120, 780
+
+# ---- 建議裁線長度（cm） ----
+# 依 anti/build_models.py 的 3D 配置估算：從焊點往上到板子上方的走線空間、沿殼內直角走到另一端焊點，
+# 再加約 1.5 cm 餘裕（開蓋重焊用），四捨五入到 0.5 cm。
+# 右手是鏡射配置，但 XIAO 本身不鏡射：D 腳那排換到靠中間、3V3／GND 那排換到靠拇指側壁，所以長度不同。
+WIRE_CM = {
+    "left": {
+        "btn_sig": 4.5, "btn_gnd": 6.5, "btn_out": 9,
+        "led_di": 5, "led_vdd": 3.5, "led_gnd": 3.5,
+        "sda": 5.5, "scl": 6, "drv_vin": 5, "drv_gnd": 5,
+        "lra": 4.5, "bat": 3.5,
+    },
+    "right": {
+        "btn_sig": 6.5, "btn_gnd": 4.5, "btn_out": 9,
+        "led_di": 3, "led_vdd": 5, "led_gnd": 5,
+        "sda": 4, "scl": 4.5, "drv_vin": 7, "drv_gnd": 7,
+        "lra": 4.5, "bat": 3.5,
+    },
+}
+L = WIRE_CM["left"]  # make() 會換成目前這隻手的
+
+
+def cm(v):
+    return f"{v:g} cm"
 
 # ---- XIAO ESP32C3 腳位（USB 朝上；左排 D0–D6，右排 5V/GND/3V3/D10–D7） ----
 BX0, BX1, BY0, BY1 = 480, 660, 170, 582
@@ -58,6 +82,14 @@ class Svg:
         if dash:
             s += f' stroke-dasharray="{dash}"'
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"{s}/>')
+
+    def length(self, x, y, v, color=INK, anchor="middle"):
+        """線長標籤：白底膠囊＋數字，貼在線段旁邊。"""
+        t = cm(v)
+        w = 9 + 7.2 * len(t)
+        x0 = x - w / 2 if anchor == "middle" else (x if anchor == "start" else x - w)
+        self.rect(x0, y - 9, w, 18, "#FFFFFF", color, rx=9, sw=1.2)
+        self.text(x0 + w / 2, y + 4, t, 11, 700, color, "middle")
 
     def dot(self, x, y, r=5, fill=INK):
         self.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/>')
@@ -114,24 +146,31 @@ def button(s: Svg, y_sw, pin_y, elbow_x, color, title, sub):
     s.ground(235, y_sw)
     s.text(60, y_sw - 2, title, 15, 700)
     s.text(60, y_sw + 17, sub, 12, 400, MUTED)
+    s.length(400, y_sw - 14, L["btn_sig"], color)
+    s.length(212, y_sw - 14, L["btn_gnd"], INK)
+    s.text(60, y_sw + 36, f"兩芯線殼外約 {cm(L['btn_out'])}（含跨指根 S 形餘長），", 11.5, 400, C_BTN)
+    s.text(60, y_sw + 52, "進殼後分開兩芯，各自量上面的長度", 11.5, 400, C_BTN)
 
 
 def ws2812(s: Svg, pin_y):
     x0, y0, w, h = 250, 330, 150, 92
     s.rect(x0, y0, w, h, "#FFFFFF", LINE)
     s.text(x0 + 12, y0 + 24, "WS2812B", 15, 700)
-    s.text(x0 + 12, y0 + 42, "手背燈號", 12, 400, MUTED)
+    s.text(x0 + 12, y0 + 42, "Ø10 圓板（DO 不接）", 12, 400, MUTED)
     din_y = y0 + 64
     s.text(x0 + w - 10, din_y + 5, "DIN", 12, 700, C_LED, "end")
     s.line([(BX0 - 9, pin_y), (455, pin_y), (455, din_y), (x0 + w, din_y)], C_LED)
     s.dot(x0 + w, din_y, 4, C_LED)
+    s.length(427, din_y - 14, L["led_di"], C_LED)
     # 電源
-    s.text(x0 + 10, y0 + 66, "VDD", 11, 700, MUTED)
+    s.text(x0 + 10, y0 + 66, "VCC", 11, 700, MUTED)
     s.text(x0 + 10, y0 + 84, "GND", 11, 700, MUTED)
     s.line([(x0, y0 + 62), (x0 - 24, y0 + 62)], POWER, 2.5)
     s.v33(x0 - 24, y0 + 62)
     s.line([(x0, y0 + 80), (x0 - 60, y0 + 80)], INK, 2.5)
     s.ground(x0 - 60, y0 + 80)
+    s.length(x0 - 76, y0 + 62, L["led_vdd"], POWER, "end")
+    s.length(x0 - 76, y0 + 86, L["led_gnd"], INK, "end")
 
 
 def drv2605(s: Svg, sda_pin_y, scl_pin_y):
@@ -146,6 +185,8 @@ def drv2605(s: Svg, sda_pin_y, scl_pin_y):
     s.line([(BX0 - 9, scl_pin_y), (462, scl_pin_y), (462, scl_y), (x0 + w, scl_y)], C_SCL)
     s.dot(x0 + w, sda_y, 4, C_SDA)
     s.dot(x0 + w, scl_y, 4, C_SCL)
+    s.length(x0 + w - 44, sda_y, L["sda"], C_SDA, "end")   # 外面兩條線中間太擠，標在框內腳名旁
+    s.length(x0 + w - 44, scl_y, L["scl"], C_SCL, "end")
     # 左側：電源與馬達
     pins = [("VIN", y0 + 66), ("GND", y0 + 88), ("OUT+", y0 + 112), ("OUT−", y0 + 134)]
     for name, y in pins:
@@ -154,6 +195,8 @@ def drv2605(s: Svg, sda_pin_y, scl_pin_y):
     s.v33(x0 - 24, y0 + 66)
     s.line([(x0, y0 + 88), (x0 - 60, y0 + 88)], INK, 2.5)
     s.ground(x0 - 60, y0 + 88)
+    s.length(x0 - 76, y0 + 66, L["drv_vin"], POWER, "end")
+    s.length(x0 - 76, y0 + 92, L["drv_gnd"], INK, "end")
     # LRA 馬達
     mx, my = 110, 668
     s.line([(x0, y0 + 112), (150, y0 + 112), (150, my - 8), (mx + 26, my - 8)], AMBER_DEEP, 2.5)
@@ -161,6 +204,8 @@ def drv2605(s: Svg, sda_pin_y, scl_pin_y):
     s.add(f'<circle cx="{mx}" cy="{my}" r="28" fill="#FFFFFF" stroke="{AMBER_DEEP}" stroke-width="2.5"/>')
     s.text(mx, my + 6, "M", 18, 700, AMBER_DEEP, "middle")
     s.text(mx, my + 50, "LRA 線性馬達", 13, 700, INK, "middle")
+    s.length(172, my - 34, L["lra"], AMBER_DEEP, "start")
+    s.text(mx, my + 68, "自帶的線剪到這個長度", 11, 400, MUTED, "middle")
 
 
 def battery(s: Svg):
@@ -172,6 +217,9 @@ def battery(s: Svg):
     s.text(570, 682, "3.7 V", 12, 400, MUTED, "middle")
     s.text(537, 620, "BAT+", 11, 700, POWER, "end")
     s.text(603, 620, "BAT−", 11, 700, INK)
+    s.length(570, 600, L["bat"], POWER)
+    s.text(570, 712, "電池線剪到這個長度：一次剪一條，", 11, 400, POWER, "middle")
+    s.text(570, 728, "剪刀同時碰到兩條會短路", 11, 400, POWER, "middle")
 
 
 def power_pins(s: Svg):
@@ -209,6 +257,8 @@ def legend(s: Svg, x, y):
 
 
 def make(side: str):
+    global L
+    L = WIRE_CM[side]
     s = Svg()
     s.rect(0, 0, W, H, BG, rx=0)
     left = side == "left"
@@ -240,6 +290,8 @@ def make(side: str):
         "D0（GPIO2）是開機腳：第一次燒錄先別接分壓電阻",
         "接好分壓後把 config.h 的 BATTERY_ENABLED 改成 1",
         "ESP32 DevKit 腳位對照見 firmware/README.md",
+        "線長＝殼內走線＋約 1.5 cm 餘裕，依 anti/ 的 3D 配置估算",
+        "3V3、GND 腳各要焊 2–3 條線，先上錫再一起焊",
     ]
     if not left:
         items[1] = "接法與左手相同；按鈕事件經 ESP-NOW 交給左手"

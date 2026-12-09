@@ -12,12 +12,14 @@ Coordinate convention (Left Hand master, right-handed Z-up):
   Z+ : Upward away from dorsum (thickness)
   Right hand = exact mirror across YZ plane (X = 0).
 
-Note on upper-tier PCB layout improvement over docs/mechanical/make_layout.py:
-  In make_layout.py, DRV2605L (20.3x17.8) at X=[-23.3,-3.0] overlapped WS2812B
-  (7x7 at X=[-3.5,+3.5]) by 0.5x3.8 mm. Rotating DRV2605L by 90 deg (17.8 along X,
-  20.3 along Y -> X=[-22.8,-5.0], Y=[-15.8,+4.5]) eliminates the collision completely,
-  gives 1.5 mm symmetric clearance to WS2812B, keeps it out of the FPC antenna zone,
-  and places it directly above the LRA motor.
+Upper-tier layout (rev 2, real parts):
+  - WS2812B is a round Ø10 breakout (pads VCC/DI/GND/DO on the LED side), too wide for the 10 mm gap
+    between XIAO and DRV2605L. It now sits in the wrist-pinky zone at (-3.0, -10.5).
+  - DRV2605L (rotated 90 deg, 17.8 along X, 20.3 along Y) moved to the knuckle-pinky zone
+    X=[-22.8,-5.0], Y=[-4.5,+15.8].
+  - The XIAO ESP32C3 FPC antenna is 40 x 20 x 0.2 mm (Seeed spec), not 40 x 8: it covers the knuckle half
+    of the ceiling (Y=-3.3..+16.2), so PCB hold-downs moved outside it.
+  - Optional power switch moved from the pinky wall to the wrist wall (pinky half), next to USB-C.
 """
 from __future__ import annotations
 
@@ -64,7 +66,8 @@ P = {
     "DRV_L": 20.3, "DRV_W": 17.8, "DRV_H": 2.5,
     "BAT_L": 35.0, "BAT_W": 30.0, "BAT_T": 5.0, "BAT_SWELL": 0.5,
     "LRA_D": 10.0, "LRA_T": 3.6,
-    "LED_PCB": 7.0, "LED_H": 2.4,
+    "LED_D": 10.0, "LED_H": 3.0,      # round WS2812B breakout: Ø10 board, ~1.2 PCB + 1.6 LED (measure!)
+    "ANT_L": 40.0, "ANT_W": 20.0,     # XIAO ESP32C3 FPC antenna radiator 40 x 20 x 0.2
     "SW_BODY": 6.0, "SW_H": 5.0,
     "CABLE_D": 1.8,
     # Main housing (mm)
@@ -126,14 +129,19 @@ HX, HY = P["IN_W"] / 2.0, P["IN_L"] / 2.0  # 23.5, 16.5
 XIAO_X0, XIAO_X1 = 5.0, 5.0 + P["XIAO_W"]           # 5.0 .. 22.8
 XIAO_Y0, XIAO_Y1 = -HY, -HY + P["XIAO_L"]           # -16.5 .. +4.5 (USB at -16.5)
 USB_CX = (XIAO_X0 + XIAO_X1) / 2.0                  # +13.9
-LED_CX, LED_CY = 0.0, -HY + P["LED_PCB"] / 2.0      # (0.0, -13.0)
+# Round WS2812B: 3 mm from the XIAO pin edge (room for wires), 1 mm from wrist wall and DRV2605L
+LED_CX, LED_CY = XIAO_X0 - 3.0 - P["LED_D"] / 2.0, -HY + 1.0 + P["LED_D"] / 2.0   # (-3.0, -10.5)
 DRV_X0, DRV_X1 = -XIAO_X1, -XIAO_X0                 # -22.8 .. -5.0 (rotated 90 deg!)
-DRV_Y0, DRV_Y1 = -HY + 0.7, -HY + 0.7 + P["DRV_L"]  # -15.8 .. +4.5
+DRV_Y0, DRV_Y1 = HY - 0.7 - P["DRV_L"], HY - 0.7    # -4.5 .. +15.8 (knuckle-pinky zone)
+# FPC antenna on the ceiling, knuckle half
+ANT_X0, ANT_X1 = -P["ANT_L"] / 2.0, P["ANT_L"] / 2.0     # -20 .. +20
+ANT_Y1 = HY - 0.3                                        # +16.2
+ANT_Y0 = ANT_Y1 - P["ANT_W"]                             # -3.8
 BAT_X0, BAT_X1 = HX - 0.25 - P["BAT_L"], HX - 0.25  # -11.75 .. +23.25
 BAT_Y0, BAT_Y1 = -P["BAT_W"] / 2.0, P["BAT_W"] / 2.0
 LRA_CX, LRA_CY = -HX + 0.25 + P["LRA_D"] / 2.0, 0.0  # (-18.25, 0.0)
 CABLE_Y = +10.0                                     # Thumb wall (+X), toward index knuckle
-SWITCH_Y = +10.0                                    # Pinky wall (-X), optional power switch
+SWITCH_X = -16.5                                    # Wrist wall (-Y), pinky half: optional power switch
 
 
 # ============================================================== Contour & Stepped-Solid Helpers
@@ -630,7 +638,7 @@ def build_housing_bottom() -> Mesh:
       - Flat floor (1.2 mm) for safe LiPo battery & direct LRA coupling
       - Integrated circular LRA cradle + battery divider/retainers + PCB support pillars
       - Rain-lip interlocking upper rim (0.85 mm wide, +1.0 mm tall)
-      - Exact cutouts: USB-C lower U-slot, thumb-side cable grommet U-slot, pinky-side switch slot
+      - Exact cutouts: USB-C lower U-slot, thumb-side cable grommet U-slot, wrist-side switch slot
       - 4 integrated exterior M2 pilot-hole lugs starting above the 1.6 mm TPU cradle rim
     """
     ow, ol = P["OUT_W"], P["OUT_L"]
@@ -640,7 +648,7 @@ def build_housing_bottom() -> Mesh:
     # Cutout definitions
     usb_cut = ("S", USB_CX - P["USB_OPEN_W"] / 2.0, USB_CX + P["USB_OPEN_W"] / 2.0)  # 7.65..20.15
     cab_cut = ("E", CABLE_Y - 2.2, CABLE_Y + 2.2)                                     # 7.8..12.2
-    sw_cut = ("W", SWITCH_Y - 4.0, SWITCH_Y + 4.0)                                    # 6.0..14.0
+    sw_cut = ("S", SWITCH_X - 4.0, SWITCH_X + 4.0)                                    # -20.5..-12.5
 
     # Main wall bands from Z = 1.2 (floor top) to Z = 7.7 (split plane)
     z_bands = [
@@ -711,14 +719,10 @@ def build_housing_bottom() -> Mesh:
     m.merge(box(-10.0, +15.3, Z_FLOOR - 0.1, +21.0, +16.1, Z_FLOOR + 3.2, name="bat_rib_n"))
 
     # --- Internal feature 3: Upper-tier PCB support pillars (top at Z_PCB = 7.2) ---
-    # Supports DRV2605L over empty pinky-side zones & WS2812B near wrist wall
-    # Only the wrist end of DRV2605L needs posts; its distal end rests on the battery stack.
-    for px, py in [(-21.5, -14.0), (-14.5, -14.0)]:
-        m.merge(cylinder(px, py, Z_FLOOR - 0.1, Z_PCB, 1.8, segs=20, name="pcb_post"))
-    # Small support ledge under DRV front edge (X ∈ [-22.5, -14.0], Y ∈ [+4.2, +6.2])
-    m.merge(box(-22.5, +4.2, Z_FLOOR - 0.1, -14.0, +6.0, Z_PCB, name="drv_ledge"))
-    # WS2812B rear support ledge (X ∈ [-3.5, +3.5], Y ∈ [-16.4, -15.2])
-    m.merge(box(-3.5, -16.4, Z_FLOOR - 0.1, +3.5, -15.2, Z_PCB, name="led_ledge"))
+    # DRV2605L: its thumb half (X > -11.75) rests on the battery stack; posts carry the pinky half
+    # (clear of the LRA cradle, R 6.1 around (-18.25, 0)). WS2812B lies entirely on the battery stack.
+    for px, py in [(-21.5, 8.0), (-21.5, 13.5), (-15.0, 13.5)]:
+        m.merge(cylinder(px, py, Z_FLOOR - 0.1, Z_PCB, 1.6, segs=20, name="pcb_post"))
 
     # --- 4 Exterior M2 Screw Lugs (start at Z = 1.9 above TPU 1.6 mm cradle rim, up to Z_SPLIT = 7.7) ---
     # Each circular lug (R=3.0) embeds 1.5 mm into the 1.8 mm housing wall (0.3 mm clear of inner cavity)
@@ -736,8 +740,8 @@ def build_housing_top() -> Mesh:
     Features:
       - Sleek 2.0 mm aerodynamic top chamfer (Z = 12.7..14.5)
       - Mating rain-lip groove (Z = 7.7..8.8) for weather resistance & alignment
-      - Ø6.2 mm LED diffuser window at (0, -13.0) with Ø7.8 mm internal counterbore
-      - Internal FPC antenna locating ribs at knuckle-side ceiling (Y = +7.5..+16.0)
+      - Ø6.2 mm LED diffuser window over the round WS2812B (-3.0, -10.5), Ø7.8 counterbore + light shroud
+      - Internal FPC antenna locating rib at the wrist edge of the 40 x 20 antenna (knuckle half of ceiling)
       - PCB hold-down ribs pressing gently on XIAO & DRV2605L
       - Exact cutouts: USB-C upper U-slot, cable grommet upper U-slot, optional power switch slot
       - 4 integrated exterior M2 clearance lugs with flush countersunk pockets
@@ -748,7 +752,7 @@ def build_housing_top() -> Mesh:
 
     usb_cut = ("S", USB_CX - P["USB_OPEN_W"] / 2.0, USB_CX + P["USB_OPEN_W"] / 2.0)
     cab_cut = ("E", CABLE_Y - 2.2, CABLE_Y + 2.2)
-    sw_cut = ("W", SWITCH_Y - 4.0, SWITCH_Y + 4.0)
+    sw_cut = ("S", SWITCH_X - 4.0, SWITCH_X + 4.0)
 
     # Lower rain-lip outer skirt (Z = 7.7 to 8.8): inner cavity is wider by 1.05 mm to receive bottom rain-lip!
     groove_w, groove_l, groove_r = iw + 2.1, il + 2.1, r_in + 1.05
@@ -821,12 +825,17 @@ def build_housing_top() -> Mesh:
         crown.add_quad_pts((x0, y0, z_c0), (x1, y1, z_c0), (x1, y1, z_c1), (x0, y0, z_c1))
     m.merge(crown)
 
-    # --- Internal FPC Antenna Locating Rib (knuckle-side ceiling, Y = +7.3, Z = 11.7..12.7) ---
-    m.merge(box(-19.0, +7.0, 11.7, +19.0, +7.8, Z_CEIL + 0.05, name="ant_rib"))
+    # --- Internal FPC Antenna Locating Rib (wrist edge of the antenna, Z = 11.7..12.7) ---
+    m.merge(box(ANT_X0 + 1.0, ANT_Y0 - 0.8, 11.7, ANT_X1 - 1.0, ANT_Y0 - 0.1, Z_CEIL + 0.05, name="ant_rib"))
 
-    # --- Internal PCB Hold-Down Standoffs (gently retain XIAO & DRV2605L at Z = 10.7 / 9.8) ---
-    m.merge(cylinder(XIAO_X0 + 3.0, +2.0, 10.8, Z_CEIL + 0.05, 1.5, 16, name="xiao_hold"))
-    m.merge(cylinder(DRV_X0 + 3.0, +2.0, 9.8, Z_CEIL + 0.05, 1.5, 16, name="drv_hold"))
+    # --- LED light shroud: tube from the ceiling down to 0.4 mm above the LED (keeps light out of the case) ---
+    shroud_bot = Z_PCB + P["LED_H"] + 0.4
+    m.merge(extrude_poly(circle_pts(LED_CX, LED_CY, 4.7, 28), shroud_bot, Z_CEIL + 0.05,
+                         holes=[circle_pts(LED_CX, LED_CY, 3.9, 28)], name="led_shroud", color="#334155"))
+
+    # --- Internal PCB Hold-Down Standoffs (gently retain XIAO & DRV2605L), kept off the antenna ---
+    m.merge(cylinder(XIAO_X0 + 2.0, -12.0, Z_PCB + P["XIAO_H"] + 0.1, Z_CEIL + 0.05, 1.5, 16, name="xiao_hold"))
+    m.merge(cylinder(DRV_X0 + 1.1, 6.0, Z_PCB + P["DRV_H"] + 0.1, Z_CEIL + 0.05, 0.9, 16, name="drv_hold"))
 
     # --- 4 Exterior M2 Clearance Lugs (Z = Z_SPLIT 7.7 to 13.0, flush counterbore from top!) ---
     for i, (lx, ly) in enumerate(LUG_CENTERS):
@@ -1135,11 +1144,13 @@ def build_dummy_electronics() -> list[Mesh]:
     # DRV2605L (17.8 x 20.3 x 2.5 mm, rotated 90 deg)
     elems.append(box(DRV_X0, DRV_Y0, Z_PCB, DRV_X1, DRV_Y1, Z_PCB + P["DRV_H"],
                      name="ELEC_DRV2605L", color="#2563EB"))
-    # WS2812B 5050 LED PCB (7 x 7 x 2.4 mm)
-    elems.append(box(LED_CX - 3.5, LED_CY - 3.5, Z_PCB, LED_CX + 3.5, LED_CY + 3.5, Z_PCB + P["LED_H"],
-                     name="ELEC_WS2812B", color="#F59E0B"))
-    # External FPC Antenna (40 x 8 x 0.4 mm, stuck to top inner ceiling)
-    elems.append(box(-20.0, +8.0, Z_CEIL - 0.5, +20.0, +16.0, Z_CEIL - 0.1,
+    # Round WS2812B breakout (Ø10 board + 5050 LED, total LED_H)
+    elems.append(cylinder(LED_CX, LED_CY, Z_PCB, Z_PCB + 1.2, P["LED_D"] / 2.0, 32,
+                          name="ELEC_WS2812B", color="#1B1E22"))
+    elems.append(box(LED_CX - 2.5, LED_CY - 2.5, Z_PCB + 1.2, LED_CX + 2.5, LED_CY + 2.5, Z_PCB + P["LED_H"],
+                     name="ELEC_WS2812B_5050", color="#F5F1E6"))
+    # External FPC Antenna (40 x 20 x 0.2 mm + tape, stuck to the ceiling)
+    elems.append(box(ANT_X0, ANT_Y0, Z_CEIL - 0.4, ANT_X1, ANT_Y1, Z_CEIL - 0.1,
                      name="ELEC_FPC_Antenna", color="#B45309"))
     return elems
 

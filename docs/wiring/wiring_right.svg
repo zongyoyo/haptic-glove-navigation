@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
-<rect x="0" y="0" width="1120" height="760" rx="0" fill="#F7F5F0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+<rect x="0" y="0" width="1120" height="780" rx="0" fill="#F7F5F0"/>
 <text x="60" y="60" font-size="26" font-weight="900" fill="#1B1E22" text-anchor="start">右手手套接線圖</text>
 <text x="60" y="90" font-size="14" font-weight="400" fill="#6B6760" text-anchor="start">拇指按鈕（音量）＋震動＋燈號，透過 ESP-NOW 收左手的指令、把按鈕事件送給左手</text>
 <text x="1060" y="60" font-size="14" font-weight="700" fill="#9A5300" text-anchor="end">XIAO ESP32C3</text>
@@ -76,13 +76,21 @@
 <polyline points="232,280 238,280" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="60" y="258" font-size="15" font-weight="700" fill="#1B1E22" text-anchor="start">右手拇指按鈕</text>
 <text x="60" y="277" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">音量、長按靜音</text>
+<rect x="373.9" y="237" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#E8711A" stroke-width="1.2"/>
+<text x="400.0" y="250" font-size="11" font-weight="700" fill="#E8711A" text-anchor="middle">6.5 cm</text>
+<rect x="185.9" y="237" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#1B1E22" stroke-width="1.2"/>
+<text x="212.0" y="250" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="middle">4.5 cm</text>
+<text x="60" y="296" font-size="11.5" font-weight="400" fill="#E8711A" text-anchor="start">兩芯線殼外約 9 cm（含跨指根 S 形餘長），</text>
+<text x="60" y="312" font-size="11.5" font-weight="400" fill="#E8711A" text-anchor="start">進殼後分開兩芯，各自量上面的長度</text>
 <rect x="250" y="330" width="150" height="92" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
 <text x="262" y="354" font-size="15" font-weight="700" fill="#1B1E22" text-anchor="start">WS2812B</text>
-<text x="262" y="372" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">手背燈號</text>
+<text x="262" y="372" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">Ø10 圓板（DO 不接）</text>
 <text x="390" y="399" font-size="12" font-weight="700" fill="#7C3AED" text-anchor="end">DIN</text>
 <polyline points="471,360 455,360 455,394 400,394" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="400" cy="394" r="4" fill="#7C3AED"/>
-<text x="260" y="396" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">VDD</text>
+<rect x="408.1" y="371" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="427.0" y="384" font-size="11" font-weight="700" fill="#7C3AED" text-anchor="middle">3 cm</text>
+<text x="260" y="396" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">VCC</text>
 <text x="260" y="414" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">GND</text>
 <polyline points="250,392 226,392" fill="none" stroke="#D64545" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="180" y="380" width="46" height="24" rx="12" fill="#D64545"/>
@@ -92,6 +100,10 @@
 <polyline points="179,422 201,422" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="183,426 197,426" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="187,430 193,430" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="136.2" y="383" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="155.1" y="396" font-size="11" font-weight="700" fill="#D64545" text-anchor="middle">5 cm</text>
+<rect x="136.2" y="407" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#1B1E22" stroke-width="1.2"/>
+<text x="155.1" y="420" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="middle">5 cm</text>
 <rect x="250" y="462" width="150" height="150" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
 <text x="325.0" y="486" font-size="15" font-weight="700" fill="#1B1E22" text-anchor="middle">DRV2605L</text>
 <text x="325.0" y="504" font-size="11" font-weight="400" fill="#6B6760" text-anchor="middle">震動驅動 · I²C 0x5A</text>
@@ -101,6 +113,10 @@
 <polyline points="471,460 462,460 462,574 400,574" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="400" cy="534" r="4" fill="#2563EB"/>
 <circle cx="400" cy="574" r="4" fill="#059669"/>
+<rect x="318.2" y="525" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<text x="337.09999999999997" y="538" font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle">4 cm</text>
+<rect x="303.8" y="565" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
+<text x="329.90000000000003" y="578" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">4.5 cm</text>
 <text x="260" y="532" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">VIN</text>
 <text x="260" y="554" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">GND</text>
 <text x="260" y="578" font-size="11" font-weight="700" fill="#6B6760" text-anchor="start">OUT+</text>
@@ -113,11 +129,18 @@
 <polyline points="179,562 201,562" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="183,566 197,566" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="187,570 193,570" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="136.2" y="519" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="155.1" y="532" font-size="11" font-weight="700" fill="#D64545" text-anchor="middle">7 cm</text>
+<rect x="136.2" y="545" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#1B1E22" stroke-width="1.2"/>
+<text x="155.1" y="558" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="middle">7 cm</text>
 <polyline points="250,574 150,574 150,660 136,660" fill="none" stroke="#9A5300" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="250,596 165,596 165,676 136,676" fill="none" stroke="#9A5300" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="110" cy="668" r="28" fill="#FFFFFF" stroke="#9A5300" stroke-width="2.5"/>
 <text x="110" y="674" font-size="18" font-weight="700" fill="#9A5300" text-anchor="middle">M</text>
 <text x="110" y="718" font-size="13" font-weight="700" fill="#1B1E22" text-anchor="middle">LRA 線性馬達</text>
+<rect x="172" y="625" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#9A5300" stroke-width="1.2"/>
+<text x="198.1" y="638" font-size="11" font-weight="700" fill="#9A5300" text-anchor="middle">4.5 cm</text>
+<text x="110" y="736" font-size="11" font-weight="400" fill="#6B6760" text-anchor="middle">自帶的線剪到這個長度</text>
 <polyline points="545,582 545,640" fill="none" stroke="#D64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="595,582 595,640" fill="none" stroke="#1B1E22" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="505" y="640" width="130" height="54" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
@@ -125,7 +148,11 @@
 <text x="570" y="682" font-size="12" font-weight="400" fill="#6B6760" text-anchor="middle">3.7 V</text>
 <text x="537" y="620" font-size="11" font-weight="700" fill="#D64545" text-anchor="end">BAT+</text>
 <text x="603" y="620" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="start">BAT−</text>
-<rect x="720" y="330" width="370" height="232" rx="14" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
+<rect x="543.9" y="591" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="570.0" y="604" font-size="11" font-weight="700" fill="#D64545" text-anchor="middle">3.5 cm</text>
+<text x="570" y="712" font-size="11" font-weight="400" fill="#D64545" text-anchor="middle">電池線剪到這個長度：一次剪一條，</text>
+<text x="570" y="728" font-size="11" font-weight="400" fill="#D64545" text-anchor="middle">剪刀同時碰到兩條會短路</text>
+<rect x="720" y="330" width="370" height="284" rx="14" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
 <text x="740" y="360" font-size="15" font-weight="700" fill="#9A5300" text-anchor="start">接線重點</text>
 <text x="740" y="390" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 所有 GND 接在一起；3V3 由 XIAO 的 3V3 腳供電</text>
 <text x="740" y="416" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 接法與左手相同；按鈕事件經 ESP-NOW 交給左手</text>
@@ -134,6 +161,8 @@
 <text x="740" y="494" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• D0（GPIO2）是開機腳：第一次燒錄先別接分壓電阻</text>
 <text x="740" y="520" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 接好分壓後把 config.h 的 BATTERY_ENABLED 改成 1</text>
 <text x="740" y="546" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• ESP32 DevKit 腳位對照見 firmware/README.md</text>
+<text x="740" y="572" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 線長＝殼內走線＋約 1.5 cm 餘裕，依 anti/ 的 3D 配置估算</text>
+<text x="740" y="598" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 3V3、GND 腳各要焊 2–3 條線，先上錫再一起焊</text>
 <polyline points="745,626 745,638" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="734,638 756,638" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="738,642 752,642" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>

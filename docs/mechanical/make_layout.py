@@ -30,7 +30,8 @@ P = {
     "BAT_L": 35.0, "BAT_W": 30.0, "BAT_T": 5.0,         # 鋰聚合物 503035（約 500 mAh，含保護板）
     "BAT_SWELL": 0.5,                                    # 電池膨脹餘裕
     "LRA_D": 10.0, "LRA_T": 3.6,                         # 硬幣型 LRA
-    "LED_PCB": 7.0, "LED_H": 2.4,                        # WS2812B（5050）＋小板
+    "LED_D": 10.0, "LED_H": 3.0,                         # WS2812B 圓形小板 Ø10（含 5050 燈珠，實物要量）
+    "ANT_L": 40.0, "ANT_W": 20.0,                        # XIAO 附的 FPC 天線 40×20×0.2
     "SW_BODY": 6.0, "SW_H": 5.0,                         # 6×6 輕觸開關
     "CABLE_D": 1.8,                                      # 兩芯矽膠線外徑
     # ---- 主機盒 ----
@@ -78,16 +79,18 @@ HX, HZ = P["IN_W"] / 2, P["IN_L"] / 2
 LAYOUT = {
     # 上層（板子）
     "XIAO": (5.0, 5.0 + P["XIAO_W"], HZ - P["XIAO_L"], HZ),            # USB-C 朝手腕、貼內壁
-    # DRV2605L 轉 90°（20.3 沿手長方向），和 XIAO 對稱、避開 WS2812B 與天線區，正好在 LRA 上方
-    "DRV": (-(5.0 + P["DRV_W"]), -5.0, HZ - 0.7 - P["DRV_L"], HZ - 0.7),
-    "LED": (-P["LED_PCB"] / 2, P["LED_PCB"] / 2, HZ - P["LED_PCB"], HZ),  # 在鏡射面上
-    "ANT": (-20.0, 20.0, -HZ + 0.5, -HZ + 8.5),                        # 天線貼上殼內側（前半）
+    # DRV2605L 轉 90°（20.3 沿手長方向），放小指側靠指根那半邊
+    "DRV": (-(5.0 + P["DRV_W"]), -5.0, -HZ + 0.7, -HZ + 0.7 + P["DRV_L"]),
+    # WS2812B 圓板：圓心；離 XIAO 接腳邊 3 mm（留焊線空間）、離手腕內壁與 DRV2605L 各 1 mm
+    "LED": (5.0 - 3.0 - P["LED_D"] / 2, HZ - 1.0 - P["LED_D"] / 2),
+    # 天線 40×20 貼上殼內側靠指根那半邊（電池上方，不在電池與手之間）
+    "ANT": (-P["ANT_L"] / 2, P["ANT_L"] / 2, -HZ + 0.3, -HZ + 0.3 + P["ANT_W"]),
     # 下層
     "BAT": (HX - 0.25 - P["BAT_L"], HX - 0.25, -P["BAT_W"] / 2, P["BAT_W"] / 2),
     "LRA": (-HX + 0.25 + P["LRA_D"] / 2, 0.0),                          # 圓心
     # 壁上的開口
     "CABLE_EXIT_Z": -10.0,   # 拇指側壁
-    "SWITCH_Z": -10.0,       # 小指側壁（可選電源開關）
+    "SWITCH_X": -16.5,       # 手腕側壁、小指那半（可選電源開關，在 USB-C 旁邊）
 }
 
 # ============================================================== 繪圖工具
@@ -211,8 +214,8 @@ def hand(s: Svg, cx, cy, sign, k, label):
     ux = (LAYOUT["XIAO"][0] + LAYOUT["XIAO"][1]) / 2
     a, b = pt(ux - P["USB_OPEN_W"] / 2, z0 + ol - 1.2), pt(ux + P["USB_OPEN_W"] / 2, z0 + ol + 1.2)
     s.rect(min(a[0], b[0]), a[1], abs(b[0] - a[0]), b[1] - a[1], "#9AA1AA", rx=2)
-    # 燈號窗（鏡射面上、靠手腕）
-    lx, ly = pt(0, z0 + ol - 5)
+    # 燈號窗（靠手腕、略偏小指側）
+    lx, ly = pt(LAYOUT["LED"][0], z0 + ol / 2 + LAYOUT["LED"][1])
     s.circle(lx, ly, P["LED_WIN_D"] / 2 * k, AMBER)
 
     # ---- 線材與按鈕座 ----
@@ -271,7 +274,7 @@ def make_hands():
     items = [
         (INK, "主機盒（電子零件全部在內）"),
         ("#C9CDD3", "TPU 底墊縫線邊"),
-        (AMBER, "燈號導光窗（鏡射面上）"),
+        (AMBER, "燈號導光窗（靠手腕、偏小指側）"),
         ("#9AA1AA", "USB-C 充電孔（朝手腕）"),
         (AMBER_DEEP, "按鈕座＋按鍵"),
         (C_CABLE, "按鈕線（跨關節留 S 形餘長）"),
@@ -338,14 +341,14 @@ def make_housing():
         s.rect(a[0], a[1], (x1 - x0) * k, (z1 - z0) * k, color, rx=4, opacity=0.85)
         s.text((q(x0, 0)[0] + q(x1, 0)[0]) / 2, q(0, (z0 + z1) / 2)[1], name, 12, 700, "#FFFFFF", "middle")
         s.text((q(x0, 0)[0] + q(x1, 0)[0]) / 2, q(0, (z0 + z1) / 2)[1] + 16, "上層", 10.5, 400, "#DCE6F5", "middle")
-    x0, x1, z0, z1 = LAYOUT["LED"]
-    a = q(x0, z0)
-    s.rect(a[0], a[1], (x1 - x0) * k, (z1 - z0) * k, AMBER, INK, rx=3, sw=1)
-    s.text(q(0, z1)[0], q(0, z1)[1] + 42, "WS2812B（X = 0）", 11, 700, AMBER_DEEP, "middle")
+    lc = q(*LAYOUT["LED"])
+    s.circle(lc[0], lc[1], P["LED_D"] / 2 * k, "#2B2B2B", INK, 1)
+    s.rect(lc[0] - 2.5 * k, lc[1] - 2.5 * k, 5 * k, 5 * k, AMBER, rx=2)
+    s.text(lc[0], lc[1] + P["LED_D"] / 2 * k + 30, "WS2812B 圓板 Ø10", 11, 700, AMBER_DEEP, "middle")
     x0, x1, z0, z1 = LAYOUT["ANT"]
     a = q(x0, z0)
     s.rect(a[0], a[1], (x1 - x0) * k, (z1 - z0) * k, "none", "#B45309", rx=3, sw=1.5, dash="2 3")
-    s.text(q(0, 0)[0], q(0, (z0 + z1) / 2)[1] + 4, "天線（貼上殼內側，遠離電池與手）", 11, 700, "#B45309", "middle")
+    s.text(q(0, 0)[0], q(0, z0)[1] + 18, "天線 40×20（貼上殼內側）", 11, 700, "#B45309", "middle")
     # USB-C 開孔
     ux = (LAYOUT["XIAO"][0] + LAYOUT["XIAO"][1]) / 2
     a = q(ux - P["USB_OPEN_W"] / 2, ol / 2 - P["WALL"])
@@ -357,9 +360,9 @@ def make_housing():
     s.circle(e[0], e[1], 7, C_CABLE)
     s.line([(e[0], e[1]), (e[0] + 40, e[1] - 30)], C_CABLE, 2.2)
     s.text(e[0] + 44, e[1] - 34, "按鈕線出口", 11.5, 700, C_CABLE)
-    sw_ = q(-ow / 2, LAYOUT["SWITCH_Z"])
-    s.rect(sw_[0] - 6, sw_[1] - 26, 12, 52, "#9AA1AA", INK, rx=2, sw=1)
-    s.text(sw_[0] - 12, sw_[1] - 32, "電源開關（可選）", 11, 700, MUTED, "end")
+    sw_ = q(LAYOUT["SWITCH_X"], ol / 2)
+    s.rect(sw_[0] - 26, sw_[1] - 6, 52, 12, "#9AA1AA", INK, rx=2, sw=1)
+    s.text(sw_[0], sw_[1] + 26, "電源開關（可選）", 11, 700, MUTED, "middle")
     # 方向與尺寸
     s.dim_h(q(-ow / 2, 0)[0], q(ow / 2, 0)[0], q(0, -ol / 2)[1] - 26, f"{fmt(round(ow, 1))}")
     s.dim_v(q(ow / 2, 0)[0] + 70, q(0, -ol / 2)[1], q(0, ol / 2)[1], f"{fmt(round(ol, 1))}")
@@ -441,12 +444,12 @@ def make_housing():
     s.text(x0 + 20, y0 + 32, "D　殼體介面（建模時要留的開口與特徵）", 15, 700, AMBER_DEEP)
     rows = [
         "USB-C：朝手腕；插座面距外殼表面 ≤ 0.6 mm，開孔讓線材塑膠頭伸入",
-        f"燈號：上殼 Ø{fmt(P['LED_WIN_D'])} 導光窗，在鏡射面上、靠手腕端（騎士看得到）",
+        f"燈號：上殼 Ø{fmt(P['LED_WIN_D'])} 導光窗，靠手腕端、偏小指側 3 mm，內側有遮光筒",
         "按鈕線：拇指側壁出線，加 TPU 護套防折；跨指根關節留 S 形餘長",
-        "天線：上殼內側前半，不可夾在電池與手之間",
+        "天線 40×20：上殼內側靠指根那半，不可夾在電池與手之間",
         "上下殼：長邊 4 個卡扣（原型可改 M2 自攻螺絲＋外壁凸耳）",
         f"底部：TPU 底墊含 {fmt(P['FLANGE'])} mm 縫線邊，縫或黏在手套上",
-        "電源開關（可選）：小指側壁，需改接線（串在電池 BAT+）",
+        "電源開關（可選）：手腕側壁小指那半，需改接線（串在電池 BAT+）",
         "LRA 黏在底殼內側，整個主機盒一起震，透過底墊傳到手背",
     ]
     for i, t in enumerate(rows):

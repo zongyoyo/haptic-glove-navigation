@@ -17,8 +17,10 @@
 "BAT_SWELL" = 0.5
 "LRA_D" = 10
 "LRA_T" = 3.6
-"LED_PCB" = 7
-"LED_H" = 2.4
+"LED_D" = 10
+"LED_H" = 3
+"ANT_L" = 40
+"ANT_W" = 20
 "SW_BODY" = 6
 "SW_H" = 5
 "CABLE_D" = 1.8

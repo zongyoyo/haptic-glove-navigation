@@ -2,6 +2,8 @@
 // Haptic Motorcycle Glove - Parametric 3D CAD Model (NCKU Group 9)
 // =============================================================================
 // All parameters mirror `docs/mechanical/make_layout.py` & `glove_params.txt`.
+// NOTE (2026-12-09): OUTDATED - the rev-2 upper-tier layout (round WS2812B, 40x20 antenna,
+//   DRV2605L / switch slot positions) is only in anti/build_models.py. Use its STL files.
 // Left Hand is the master; set HAND = "right" to mirror across YZ plane (X=0).
 //
 // Coordinate convention (Left Hand, palm down, dorsum facing +Z):

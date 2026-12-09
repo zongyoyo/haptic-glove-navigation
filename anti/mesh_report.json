@@ -49,9 +49,9 @@
   },
   {
     "name": "L_02_housing_bottom",
-    "verts": 1190,
-    "tris": 2336,
-    "volume_mm3": 5176.36,
+    "verts": 1214,
+    "tris": 2388,
+    "volume_mm3": 5054.41,
     "size_mm": [
       59.6,
       41.1,
@@ -73,9 +73,9 @@
   },
   {
     "name": "L_03_housing_top",
-    "verts": 1716,
-    "tris": 3408,
-    "volume_mm3": 4909.18,
+    "verts": 1828,
+    "tris": 3632,
+    "volume_mm3": 4938.27,
     "size_mm": [
       59.6,
       41.1,
@@ -169,9 +169,9 @@
   },
   {
     "name": "R_02_housing_bottom",
-    "verts": 1190,
-    "tris": 2336,
-    "volume_mm3": 5176.36,
+    "verts": 1214,
+    "tris": 2388,
+    "volume_mm3": 5054.41,
     "size_mm": [
       59.6,
       41.1,
@@ -193,9 +193,9 @@
   },
   {
     "name": "R_03_housing_top",
-    "verts": 1716,
-    "tris": 3408,
-    "volume_mm3": 4909.18,
+    "verts": 1828,
+    "tris": 3632,
+    "volume_mm3": 4938.27,
     "size_mm": [
       59.6,
       41.1,

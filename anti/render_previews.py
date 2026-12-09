@@ -92,6 +92,35 @@ class Canvas:
                     self.buf[p : p + 3] = bytes(col)
 
 
+def camera_basis(azim_deg: float, elev_deg: float) -> tuple[Vec3, Vec3, Vec3]:
+    """(right, up, fwd) of the orthographic camera; fwd points toward the camera."""
+    az = math.radians(azim_deg)
+    el = math.radians(elev_deg)
+    fwd = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
+    up_world = (0.0, 0.0, 1.0) if abs(fwd[2]) < 0.99 else (0.0, 1.0, 0.0)
+    right = v3_norm(v3_cross(up_world, fwd))
+    up = v3_cross(fwd, right)
+    return right, up, fwd
+
+
+def ortho_projector(bound_meshes: Sequence[Mesh], w: int, h: int, azim_deg: float, elev_deg: float,
+                    margin: float = 0.86):
+    """Return project(p) -> (screen_x, screen_y), framing `bound_meshes` the same way render_ortho_view does.
+    Used to place 2D labels and arrows on top of a rendered image."""
+    right, up, _ = camera_basis(azim_deg, elev_deg)
+    us = [x * right[0] + y * right[1] + z * right[2] for m in bound_meshes for x, y, z in m.verts]
+    vs = [x * up[0] + y * up[1] + z * up[2] for m in bound_meshes for x, y, z in m.verts]
+    scale = min(w / max(1e-3, max(us) - min(us)), h / max(1e-3, max(vs) - min(vs))) * margin
+    cu, cv = (min(us) + max(us)) * 0.5, (min(vs) + max(vs)) * 0.5
+
+    def project(p: Vec3) -> tuple[float, float]:
+        u = p[0] * right[0] + p[1] * right[1] + p[2] * right[2]
+        v = p[0] * up[0] + p[1] * up[1] + p[2] * up[2]
+        return (w * 0.5 + (u - cu) * scale, h * 0.5 - (v - cv) * scale)
+
+    return project
+
+
 def render_ortho_view(
     meshes: Sequence[Mesh],
     w: int,
@@ -100,18 +129,11 @@ def render_ortho_view(
     elev_deg: float,
     bg: tuple[int, int, int] = (252, 251, 248),
     margin: float = 0.86,
+    focus: Sequence[Mesh] | None = None,
 ) -> bytearray:
-    """Fast orthographic software z-buffer rasterizer with studio two-point Phong shading."""
-    az = math.radians(azim_deg)
-    el = math.radians(elev_deg)
-    # Camera view direction (pointing FROM camera TOWARD origin) -> eye direction is +cam_dir
-    cx_d = math.cos(el) * math.cos(az)
-    cy_d = math.cos(el) * math.sin(az)
-    cz_d = math.sin(el)
-    fwd = (cx_d, cy_d, cz_d)  # toward camera (+depth)
-    up_world = (0.0, 0.0, 1.0) if abs(cz_d) < 0.99 else (0.0, 1.0, 0.0)
-    right = v3_norm(v3_cross(up_world, fwd))
-    up = v3_cross(fwd, right)
+    """Fast orthographic software z-buffer rasterizer with studio two-point Phong shading.
+    `focus`: frame the view on these meshes only (others are still drawn, possibly cropped)."""
+    right, up, fwd = camera_basis(azim_deg, elev_deg)
 
     # Light directions (key + fill + rim)
     l_key = v3_norm((
@@ -146,6 +168,11 @@ def render_ortho_view(
             pv.append((u, v, d))
         proj_meshes.append((m, pv))
 
+    if focus is not None:
+        min_u = min(x * r0 + y * r1 + z * r2 for m in focus for x, y, z in m.verts)
+        max_u = max(x * r0 + y * r1 + z * r2 for m in focus for x, y, z in m.verts)
+        min_v = min(x * u0 + y * u1 + z * u2 for m in focus for x, y, z in m.verts)
+        max_v = max(x * u0 + y * u1 + z * u2 for m in focus for x, y, z in m.verts)
     span_u = max(1e-3, max_u - min_u)
     span_v = max(1e-3, max_v - min_v)
     scale = min(w / span_u, h / span_v) * margin

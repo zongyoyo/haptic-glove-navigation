@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>機車用觸覺輔助手套 組裝說明書</title><style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans TC','Microsoft JhengHei',sans-serif; color: #1B1E22; background: #E9E5DD; }
+.page { width: 297mm; height: 210mm; padding: 11mm 13mm 9mm; background: #F7F5F0; position: relative;
+        page-break-after: always; overflow: hidden; display: flex; flex-direction: column; margin: 0 auto 6mm; }
+@media print { body { background: none; } .page { margin: 0; } }
+body.single .page { display: none; margin: 0; }
+body.single .page:target { display: flex; }
+header { display: flex; align-items: center; gap: 5mm; margin-bottom: 4mm; }
+header .no { width: 15mm; height: 15mm; border-radius: 50%; background: #1B1E22; color: #F2A31B;
+             font-size: 9mm; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; }
+h1 { margin: 0; font-size: 8mm; font-weight: 900; }
+.sub { margin: 1mm 0 0; color: #6B6760; font-size: 4mm; }
+.body { flex: 1; display: flex; gap: 6mm; min-height: 0; }
+.fig { position: relative; flex: 1; background: #FFFFFF; border: 1px solid #DDD8CE; border-radius: 4mm; overflow: hidden; }
+.fig img, .fig svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+aside { width: 84mm; flex: none; font-size: 3.5mm; line-height: 1.5; }
+aside h2 { font-size: 3.8mm; color: #9A5300; margin: 0 0 1.5mm; }
+aside ul.parts { margin: 0 0 3.5mm; padding-left: 4.5mm; }
+aside ol { margin: 0 0 3.5mm; padding-left: 5mm; }
+aside ol li { margin-bottom: 1.2mm; }
+.note { background: #FFF4DC; border-left: 1.5mm solid #F2A31B; padding: 2mm 3mm; border-radius: 1.5mm; margin-bottom: 3mm; }
+.note b { color: #9A5300; } .note p { margin: 0.8mm 0 0; }
+table.wire { border-collapse: collapse; width: 100%; font-size: 3.2mm; margin-bottom: 1.5mm; }
+table.wire th, table.wire td { border-bottom: 1px solid #DDD8CE; padding: 0.9mm 1.2mm; text-align: left; }
+table.wire th { color: #6B6760; font-weight: 600; }
+.small { font-size: 3mm; color: #6B6760; margin: 0; }
+code { font-family: Consolas, monospace; background: #EFEAE0; padding: 0 1mm; border-radius: 1mm; }
+footer { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; font-size: 2.8mm; color: #8C877E;
+         display: flex; justify-content: space-between; }
+.cover { flex-direction: row; gap: 8mm; }
+.cover-text { width: 100mm; flex: none; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 11mm; line-height: 1.25; }
+.eyebrow { color: #9A5300; font-weight: 700; font-size: 3.8mm; margin: 0 0 3mm; }
+.lead { color: #4A4640; font-size: 4mm; line-height: 1.6; }
+.toc { font-size: 3.6mm; line-height: 1.75; padding-left: 5mm; margin: 2mm 0 0; counter-reset: none; }
+.toc li::marker { color: #9A5300; font-weight: 700; }
+.cover-fig { margin: 6mm 0 8mm; }
+.parts-page .grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.cell { background: #FFFFFF; border: 1px solid #DDD8CE; border-radius: 3mm; padding: 1.5mm 2.5mm 2mm;
+        display: flex; flex-direction: column; font-size: 3.3mm; }
+.cell span { color: #6B6760; font-size: 3mm; }
+.thumb { position: relative; flex: 1; min-height: 0; }
+.thumb img, .thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+</style><script>if(location.hash)document.documentElement.className="single";addEventListener("DOMContentLoaded",()=>{if(location.hash)document.body.classList.add("single")})</script></head><body>
+<section class="page cover" id="p1">
+  <div class="cover-text">
+    <p class="eyebrow">NCKU 單晶片 × 工業設計　第九組</p>
+    <h1>機車用觸覺輔助手套<br>組裝說明書</h1>
+    <p class="lead">手背主機盒＋食指按鈕座，左右手各一組。<br>本說明以左手示範，右手使用鏡射零件（R_），步驟完全相同。</p>
+    <ol class="toc" start="0">
+      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：LRA 與電池</li>
+      <li>上層電路板與接線</li><li>上殼內側：導光窗與天線</li><li>合蓋、護套、鎖螺絲</li>
+      <li>底墊固定到手套</li><li>按鈕座與走線</li><li>右手與功能測試</li>
+    </ol>
+  </div>
+  <div class="fig cover-fig"><img src="img/cover.png" alt=""><svg viewBox="0 0 1100 700" preserveAspectRatio="xMidYMid meet"><circle cx="436.2" cy="297.1" r="4" fill="#1B1E22"/><polyline points="436.2,297.1 286.2,97.1 278.2,97.1" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="274.2" y="103.1" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">主機盒（手背）</text><circle cx="789.3" cy="410.1" r="4" fill="#1B1E22"/><polyline points="789.3,410.1 822.0,240.1 830.0,240.1" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="834.0" y="246.1" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">按鈕座（食指第三指節拇指側）</text></svg></div>
+  <footer>零件檔：anti/stl、anti/3mf　·　接線圖：docs/wiring　·　韌體：firmware/<span>1</span></footer>
+</section>
+<section class="page" id="p2">
+  <header><div class="no">0</div><div><h1>零件與工具</h1><p class="sub">每隻手的數量。列印件在 anti/stl（右手用 R_01–R_04，C_ 開頭左右共用）</p></div></header>
+  <div class="body parts-page">
+    <div class="grid"><div class="cell"><div class="thumb"><img src="img/part_01.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>L_01 TPU 底墊</b><span>TPU 95A　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_02.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>L_02 下殼</b><span>PETG／PLA+　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_03.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>L_03 上殼</b><span>PETG／PLA+　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_04.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>L_04 按鈕座</b><span>PETG／TPU　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_05.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>C_05 鍵帽</b><span>PETG／PLA+　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_06.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>C_06 按鈕壓框</b><span>PETG／PLA+　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_07.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>C_07 導光窗</b><span>透明／霧白 PETG　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_08.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>C_08 線材護套</b><span>TPU 95A　× 1</span></div><div class="cell"><div class="thumb"><img src="img/part_09.png" alt=""><svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet"></svg></div><b>C_09 走線夾</b><span>TPU 95A　× 1</span></div></div>
+    <aside>
+      <h2>電子零件</h2>
+      <ul class="parts">
+        <li>Seeed XIAO ESP32C3（含附的外接天線）</li><li>DRV2605L 模組</li><li>硬幣型 LRA Ø10</li>
+        <li>WS2812B 圓形小板 Ø10</li><li>鋰聚合物電池 503035</li><li>6×6×5 輕觸開關</li>
+      </ul>
+      <h2>五金耗材</h2>
+      <ul class="parts">
+        <li>M2×8 自攻螺絲 × 4</li><li>兩芯矽膠線 Ø1.8，約 20 cm</li><li>0.5 mm 絕緣泡棉</li>
+        <li>B7000 或熱熔膠</li><li>針線；選配 15 mm 魔鬼氈</li>
+      </ul>
+      <h2>工具</h2>
+      <ul class="parts"><li>烙鐵、焊錫、剝線鉗</li><li>斜口鉗、鑷子</li><li>十字起子 PH0</li></ul>
+      <div class="note"><b>列印</b><p>硬件層高 0.16 mm、3 層牆；TPU 層高 0.2 mm。底墊不想開支撐可改印 L_01b 平面版。</p></div>
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書<span>2</span></footer>
+</section>
+<section class="page" id="p3">
+  <header><div class="no">1</div><div><h1>按鈕開關接線</h1><p class="sub">先把線焊好，再把開關放進按鈕座</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s1_switch.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="537.1" y1="177.7" x2="537.1" y2="312.4" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="537.1,326.4 530.1,312.4 544.1,312.4" fill="#E8711A"/><circle cx="537.1" cy="110.1" r="4" fill="#1B1E22"/><polyline points="537.1,110.1 687.1,24.0 695.1,24.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="699.1" y="30.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">6×6 輕觸開關</text><text x="699.1" y="52.0" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">先剪平四支接腳</text><circle cx="295.4" cy="274.4" r="4" fill="#1B1E22"/><polyline points="295.4,274.4 255.4,154.4 247.4,154.4" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="243.4" y="160.4" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">兩芯線焊在對角兩腳</text><circle cx="440.4" cy="401.4" r="4" fill="#1B1E22"/><polyline points="440.4,401.4 380.4,511.4 372.4,511.4" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="368.4" y="517.4" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">出線槽（朝手腕）</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>L_04 按鈕座</li><li>6×6×5 輕觸開關</li><li>兩芯矽膠線 約 20 cm</li></ul>
+      <h2>做法</h2><ol><li>剪平開關的四支接腳，只留約 0.5 mm 焊點。</li><li>紅、黑線各焊一支<b>對角</b>的腳（同一邊的兩腳內部本來就通，接對角才一定是開關的兩端）。</li><li>線從按鈕座的出線槽穿出，開關平放進開關槽。</li><li>按下開關確認有清脆的段落感，用三用電表量通斷。</li></ol>
+      <div class="note"><b>注意</b><p>線要從朝<b>手腕</b>那端的槽出來，之後才接得到主機盒。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>3</span></footer>
+</section>
+<section class="page" id="p4">
+  <header><div class="no">2</div><div><h1>鍵帽與壓框</h1><p class="sub">鍵帽放進卡槽，再用壓框固定</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s2_cap.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="526.4" y1="231.8" x2="526.4" y2="306.3" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="526.4,320.3 519.4,306.3 533.4,306.3" fill="#E8711A"/><line x1="592.9" y1="105.3" x2="592.9" y2="179.8" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="592.9,193.8 585.9,179.8 599.9,179.8" fill="#E8711A"/><circle cx="566.3" cy="289.6" r="4" fill="#1B1E22"/><polyline points="566.3,289.6 736.3,249.6 744.3,249.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="748.3" y="255.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">耳片對準兩側卡槽</text><circle cx="526.4" cy="267.2" r="4" fill="#1B1E22"/><polyline points="526.4,267.2 326.4,207.2 318.4,207.2" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="314.4" y="213.2" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">鍵帽頂在開關按桿上</text><circle cx="587.8" cy="91.9" r="4" fill="#1B1E22"/><polyline points="587.8,91.9 707.8,24.0 715.8,24.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="719.8" y="30.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">壓框：護圈比鍵帽高 0.8 mm</text><text x="719.8" y="52.0" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">防止握把時誤觸</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>C_05 鍵帽</li><li>C_06 按鈕壓框</li><li>B7000 或熱熔膠（少量）</li></ul>
+      <h2>做法</h2><ol><li>鍵帽兩側的耳片對準按鈕座的長槽放下，凸條朝上。</li><li>壓框沿四周塗少量膠，蓋上壓住鍵帽耳片。</li><li>膠乾前按幾下，確認鍵帽不會卡住、每次都會觸發。</li></ol>
+      <div class="note"><b>注意</b><p>膠不要流進鍵帽周圍的縫，會把鍵帽黏死。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>4</span></footer>
+</section>
+<section class="page" id="p5">
+  <header><div class="no">3</div><div><h1>下殼：LRA 與電池</h1><p class="sub">震動馬達黏在底殼，整個主機盒一起震</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s3_lower.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="352.6" y1="247.1" x2="352.6" y2="317.2" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="352.6,331.2 345.6,317.2 359.6,317.2" fill="#E8711A"/><line x1="572.2" y1="254.0" x2="572.2" y2="368.1" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="572.2,382.1 565.2,368.1 579.2,368.1" fill="#E8711A"/><circle cx="376.8" cy="236.6" r="4" fill="#1B1E22"/><polyline points="376.8,236.6 316.8,86.6 308.8,86.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="304.8" y="92.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">LRA：黏進圓座</text><text x="304.8" y="114.6" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="end" class="halo">線從缺口拉出</text><circle cx="772.2" cy="226.6" r="4" fill="#1B1E22"/><polyline points="772.2,226.6 850.0,116.6 858.0,116.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="862.0" y="122.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">鋰電池 503035</text><circle cx="699.8" cy="228.7" r="4" fill="#1B1E22"/><polyline points="699.8,228.7 819.8,168.7 827.8,168.7" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="831.8" y="174.7" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">絕緣泡棉 0.5 mm</text><circle cx="533.2" cy="503.6" r="4" fill="#1B1E22"/><polyline points="533.2,503.6 573.2,604.0 581.2,604.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="585.2" y="610.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">手腕側（USB-C 開孔）</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>L_02 下殼</li><li>LRA</li><li>鋰電池 503035</li><li>絕緣泡棉</li></ul>
+      <h2>做法</h2><ol><li>LRA 底面塗膠，壓進小指側的圓座，兩條線從缺口拉出。</li><li>電池平放在兩條限位肋之間，線朝手腕側（靠 XIAO）。</li><li>電池上面貼一片絕緣泡棉，和上層電路板隔開。</li></ol>
+      <div class="note"><b>注意</b><p>電池不可彎折、刺破；膨脹的電池不要使用。</p><p>LRA 要黏牢，鬆動會讓震動變弱又有雜音。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>5</span></footer>
+</section>
+<section class="page" id="p6">
+  <header><div class="no">4</div><div><h1>上層電路板與接線</h1><p class="sub">三塊板子放在泡棉上，再依下表接線</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s4_boards.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="610.7" y1="251.7" x2="610.7" y2="333.1" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="610.7,347.1 603.7,333.1 617.7,333.1" fill="#E8711A"/><line x1="409.3" y1="130.2" x2="409.3" y2="211.6" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="409.3,225.6 402.3,211.6 416.3,211.6" fill="#E8711A"/><line x1="423.6" y1="235.2" x2="423.6" y2="316.6" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="423.6,330.6 416.6,316.6 430.6,316.6" fill="#E8711A"/><circle cx="529.6" cy="356.3" r="4" fill="#1B1E22"/><polyline points="529.6,356.3 599.6,416.3 607.6,416.3" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="611.6" y="422.3" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">XIAO：USB-C 對準手腕側開孔</text><circle cx="462.4" cy="90.0" r="4" fill="#1B1E22"/><polyline points="462.4,90.0 422.4,24.0 414.4,24.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="410.4" y="30.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">DRV2605L：轉 90°</text><text x="410.4" y="52.0" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="end" class="halo">小指側、靠指根那半</text><circle cx="410.5" cy="263.5" r="4" fill="#1B1E22"/><polyline points="410.5,263.5 290.5,413.5 282.5,413.5" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="278.5" y="419.5" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">WS2812B 圓板：燈珠朝上</text><text x="278.5" y="441.5" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="end" class="halo">手腕側、XIAO 旁邊</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>XIAO ESP32C3</li><li>DRV2605L</li><li>WS2812B 圓形小板</li><li>細導線</li></ul>
+      <h2>做法</h2><ol><li>XIAO 放拇指側，USB-C 對準手腕側開孔。</li><li>DRV2605L 轉 90° 放小指側、靠指根那半，架在三根支撐柱和電池泡棉上。</li><li>WS2812B 圓板先焊好三條線，燈珠朝上放手腕側、離 XIAO 約 3 mm。</li><li>依右表接線；<b>電池最後才焊</b>。</li></ol>
+      <div class="note"><b>注意</b><p>電池正負極接反會燒板子，焊之前用電表確認。</p></div>
+      
+<h2>接線（左右手相同）</h2>
+<table class="wire">
+<tr><th>零件</th><th>接到 XIAO</th></tr>
+<tr><td>按鈕兩條線</td><td>D1、GND</td></tr>
+<tr><td>WS2812B DI／VCC／GND</td><td>D3／3V3／GND</td></tr>
+<tr><td>DRV2605L SDA／SCL</td><td>D4／D5</td></tr>
+<tr><td>DRV2605L VIN／GND</td><td>3V3／GND</td></tr>
+<tr><td>LRA 兩條線</td><td>DRV OUT+／OUT−</td></tr>
+<tr><td>電池 ＋／−</td><td>背面 BAT+／BAT−</td></tr>
+<tr><td>電池分壓（選配）</td><td>D0，燒錄後再接</td></tr>
+</table>
+<p class="small">WS2812B 的 DO 不接。每條線該剪多長標在接線圖 docs/wiring/wiring_left.svg（右手 wiring_right.svg）</p>
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>6</span></footer>
+</section>
+<section class="page" id="p7">
+  <header><div class="no">5</div><div><h1>上殼內側：導光窗與天線</h1><p class="sub">上殼翻過來，從內側裝</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s5_top_inside.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="415.7" y1="163.5" x2="415.7" y2="219.0" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="415.7,233.0 408.7,219.0 422.7,219.0" fill="#E8711A"/><circle cx="415.7" cy="159.6" r="4" fill="#1B1E22"/><polyline points="415.7,159.6 535.7,49.6 543.7,49.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="547.7" y="55.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">導光窗壓進遮光筒</text><text x="547.7" y="77.6" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">圓頂朝外</text><circle cx="622.0" cy="267.4" r="4" fill="#1B1E22"/><polyline points="622.0,267.4 772.0,437.4 780.0,437.4" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="784.0" y="443.4" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">天線 40×20</text><text x="784.0" y="465.4" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">貼靠指根那半</text><line x1="542.1" y1="305.5" x2="542.1" y2="357.1" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="542.1,371.1 535.1,357.1 549.1,357.1" fill="#E8711A"/></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>L_03 上殼</li><li>C_07 導光窗</li><li>XIAO 附的外接天線</li></ul>
+      <h2>做法</h2><ol><li>導光窗圓頂朝外，從上殼內側壓進遮光筒、穿出 Ø6 的孔，周圍點一點膠。</li><li>天線（40×20）背膠撕開，貼在上殼內側靠指根那半，貼齊定位肋。</li><li>天線線頭接到 XIAO 的 U.FL 座（按到「喀」一聲）。</li></ol>
+      <div class="note"><b>注意</b><p>天線只能貼上殼；貼在殼底（電池和手之間）訊號會被吃掉。</p><p>天線不要折，會改變頻率、距離變短。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>7</span></footer>
+</section>
+<section class="page" id="p8">
+  <header><div class="no">6</div><div><h1>合蓋、護套、鎖螺絲</h1><p class="sub">按鈕線穿過護套，再蓋上上殼</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s6_close.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="734.2" y1="470.9" x2="673.9" y2="447.3" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="660.8,442.2 676.4,440.8 671.3,453.8" fill="#E8711A"/><line x1="444.3" y1="132.5" x2="444.3" y2="124.7" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="444.3,138.7 437.3,124.7 451.3,124.7" fill="#E8711A"/><line x1="627.6" y1="204.3" x2="627.6" y2="196.5" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="627.6,210.5 620.6,196.5 634.6,196.5" fill="#E8711A"/><line x1="246.9" y1="204.4" x2="246.9" y2="196.6" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="246.9,210.6 239.9,196.6 253.9,196.6" fill="#E8711A"/><line x1="574.4" y1="332.6" x2="574.4" y2="324.8" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="574.4,338.8 567.4,324.8 581.4,324.8" fill="#E8711A"/><circle cx="758.6" cy="471.2" r="4" fill="#1B1E22"/><polyline points="758.6,471.2 812.0,541.2 820.0,541.2" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="824.0" y="547.2" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">護套卡進拇指側夾槽</text><text x="824.0" y="569.2" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">按鈕線從中間穿過</text><circle cx="444.3" cy="71.9" r="4" fill="#1B1E22"/><polyline points="444.3,71.9 364.3,24.0 356.3,24.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="352.3" y="30.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">M2×8 自攻螺絲 × 4</text><circle cx="235.5" cy="264.6" r="4" fill="#1B1E22"/><polyline points="235.5,264.6 188.0,374.6 180.0,374.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="176.0" y="380.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">對齊防雨階梯緣蓋上</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>L_03 上殼（已裝好導光窗、天線）</li><li>C_08 線材護套</li><li>M2×8 自攻螺絲 × 4</li></ul>
+      <h2>做法</h2><ol><li>按鈕線先穿過護套，再焊到 XIAO 的 D1 與 GND（步驟 4 的表）。</li><li>護套卡進拇指側壁的夾槽。</li><li>整理好線，上殼對齊防雨階梯緣蓋上，不要夾到線。</li><li>四顆螺絲對角輪流鎖，鎖到貼合就停。</li></ol>
+      <div class="note"><b>注意</b><p>自攻螺絲鎖太緊會把塑膠孔鎖花，要拆裝韌體時會鬆。</p><p>蓋上前先接 USB 開機一次，確認燈號與震動正常。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>8</span></footer>
+</section>
+<section class="page" id="p9">
+  <header><div class="no">7</div><div><h1>底墊固定到手套</h1><p class="sub">先固定底墊，再把主機盒放進去</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s7_pad.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="500.0" y1="285.0" x2="500.0" y2="344.7" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="500.0,358.7 493.0,344.7 507.0,344.7" fill="#E8711A"/><circle cx="623.4" cy="444.1" r="4" fill="#1B1E22"/><polyline points="623.4,444.1 743.4,564.1 751.4,564.1" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="755.4" y="570.1" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">底墊：縫線孔縫在手套上</text><text x="755.4" y="592.1" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">或先用魔鬼氈穿兩側槽</text><circle cx="564.6" cy="323.9" r="4" fill="#1B1E22"/><polyline points="564.6,323.9 394.6,473.9 386.6,473.9" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="382.6" y="479.9" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">主機盒前緣距指根關節約 12 mm</text><circle cx="493.9" cy="321.9" r="4" fill="#1B1E22"/><polyline points="493.9,321.9 613.9,231.9 621.9,231.9" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="625.9" y="237.9" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">USB-C 朝手腕</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>L_01 TPU 底墊</li><li>組好的主機盒</li><li>針線或 15 mm 魔鬼氈</li></ul>
+      <h2>做法</h2><ol><li>戴上手套握住把手，找出手背中央、指根關節往手腕約 12 mm 的位置。</li><li>底墊放上去，USB-C 那側朝手腕，用縫線孔縫一圈（或先用魔鬼氈綁著試戴）。</li><li>主機盒放進底墊的凹槽，周圍點膠固定。</li></ol>
+      <div class="note"><b>注意</b><p>縫之前一定要戴著手套握把手試過：手腕彎曲、握拳都不能頂到。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>9</span></footer>
+</section>
+<section class="page" id="p10">
+  <header><div class="no">8</div><div><h1>按鈕座與走線</h1><p class="sub">按鈕座放在握把時拇指按得到的地方</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s8_pod.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><circle cx="831.5" cy="514.5" r="4" fill="#1B1E22"/><polyline points="831.5,514.5 740.0,254.5 748.0,254.5" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="752.0" y="260.5" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">按鈕座：食指第三指節拇指側</text><text x="752.0" y="282.5" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="start" class="halo">中心距指根關節 20 mm</text><circle cx="692.3" cy="439.8" r="4" fill="#1B1E22"/><polyline points="692.3,439.8 652.3,582.0 644.3,582.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="640.3" y="588.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">跨指根關節留 15 mm</text><text x="640.3" y="610.0" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="end" class="halo">S 形餘長</text><circle cx="670.0" cy="402.8" r="4" fill="#1B1E22"/><polyline points="670.0,402.8 730.0,122.8 738.0,122.8" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="742.0" y="128.8" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">走線夾縫在指根處</text><circle cx="502.4" cy="344.2" r="4" fill="#1B1E22"/><polyline points="502.4,344.2 542.4,114.2 550.4,114.2" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="554.4" y="120.2" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">從主機盒護套出線</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>組好的按鈕座</li><li>C_09 走線夾</li><li>針線</li></ul>
+      <h2>做法</h2><ol><li>戴著手套握把手，用拇指找最順手的按壓點（約在食指第三指節中段、靠拇指那側）。</li><li>按鈕座的弧面貼著手指，按壓面稍微朝掌心（約 25°），用兩翼的孔縫上。</li><li>線沿食指掌骨走，跨過指根關節時留一段 S 形餘長，用走線夾固定。</li><li>握拳、張開幾次，確認線不會被拉緊。</li></ol>
+      <div class="note"><b>注意</b><p>握緊把手時不應該壓到按鈕；會誤觸就把按鈕座往手指尖移一點。</p></div>
+      
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>10</span></footer>
+</section>
+<section class="page" id="p11">
+  <header><div class="no">9</div><div><h1>右手與功能測試</h1><p class="sub">右手照同樣步驟做，最後兩手一起測</p></div></header>
+  <div class="body">
+    <div class="fig"><img src="img/s9_both.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><circle cx="320.2" cy="363.4" r="4" fill="#1B1E22"/><polyline points="320.2,363.4 200.2,193.4 192.2,193.4" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="188.2" y="199.4" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">左手（主控）</text><circle cx="679.8" cy="363.4" r="4" fill="#1B1E22"/><polyline points="679.8,363.4 799.8,193.4 807.8,193.4" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="811.8" y="199.4" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">右手（鏡射）</text></svg></div>
+    <aside>
+      <h2>這一步用到</h2><ul class="parts"><li>R_01 底墊、R_02 下殼、R_03 上殼、R_04 按鈕座</li><li>C_05–C_09 與左手相同</li><li>電子零件與左手相同</li></ul>
+      <h2>做法</h2><ol><li>右手用 R_ 開頭的列印件，其他零件、接線（按鈕也接 D1）都和左手一樣。</li><li>左手燒 firmware/glove_left，右手燒 firmware/glove_right。</li><li>手機配對 HapticGlove-L，打開 App 連線。</li><li>依右表逐項測試，再用 App 的「震動測試」頁試每個提示。</li></ol>
+      <div class="note"><b>注意</b><p>右手沒有藍牙，按鈕是透過左手送到手機；左手沒開時右手按鈕不會有反應。</p></div>
+      
+<h2>功能測試（左手序列埠 115200）</h2>
+<table class="wire">
+<tr><th>操作</th><th>應該看到</th></tr>
+<tr><td><code>status</code></td><td>DRV2605L=有</td></tr>
+<tr><td>按左手按鈕一下</td><td>手機播放／暫停</td></tr>
+<tr><td>按右手按鈕一下</td><td>手機音量＋</td></tr>
+<tr><td><code>nav 2 3 150</code></td><td>雙手黃燈、間斷震動</td></tr>
+<tr><td><code>nav 4 3</code></td><td>雙手綠燈、抵達節奏</td></tr>
+</table>
+    </aside>
+  </div>
+  <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>11</span></footer>
+</section></body></html>
