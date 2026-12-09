@@ -6,11 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import tw.ncku.hapticglove.ui.AppRoot
 import tw.ncku.hapticglove.ui.BootSplash
 import tw.ncku.hapticglove.ui.theme.HapticGloveTheme
@@ -25,7 +28,16 @@ class MainActivity : ComponentActivity() {
                 // 開機動畫只在冷啟動播一次；旋轉螢幕等重建畫面時不重播
                 var showSplash by rememberSaveable { mutableStateOf(firstLaunch) }
                 LaunchedEffect(showSplash) { applySystemBars(splash = showSplash) }
-                if (showSplash) BootSplash(onFinished = { showSplash = false }) else AppRoot()
+                // 主畫面一直在下面，開機動畫疊在上面；動畫淡出時就會露出主畫面
+                Box(Modifier.fillMaxSize()) {
+                    AppRoot()
+                    if (showSplash) {
+                        BootSplash(
+                            onFadeStart = { applySystemBars(splash = false) },
+                            onFinished = { showSplash = false },
+                        )
+                    }
+                }
             }
         }
     }
