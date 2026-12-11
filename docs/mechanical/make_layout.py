@@ -56,7 +56,7 @@ P = {
     "POD_P": 8.5,            # 從手指側面凸出
     "POD_TILT": 25.0,        # 按壓方向往掌心傾斜角
     "CAP_D": 9.0,            # 按鍵帽直徑
-    "RIM": 0.8,              # 防誤觸護圈高（高出鍵帽）
+    "RIM": 0.8,              # 鍵帽周圍的低護圈高（鍵帽邊緣再凸出 0.7 mm、圓頂 1.35 mm）
     "SERVICE_LOOP": 15.0,    # 跨指根關節的線材餘長
 }
 
@@ -90,7 +90,7 @@ LAYOUT = {
     "LRA": (-HX + 0.25 + P["LRA_D"] / 2, 0.0),                          # 圓心
     # 壁上的開口
     "CABLE_EXIT_Z": -10.0,   # 拇指側壁
-    "SWITCH_X": -16.5,       # 手腕側壁、小指那半（可選電源開關，在 USB-C 旁邊）
+    "SWITCH_X": -17.6,       # 手腕側壁、小指那半：主電源滑動開關 SS12D00（下殼，撥桿從壁上伸出）
 }
 
 # ============================================================== 繪圖工具
@@ -361,8 +361,8 @@ def make_housing():
     s.line([(e[0], e[1]), (e[0] + 40, e[1] - 30)], C_CABLE, 2.2)
     s.text(e[0] + 44, e[1] - 34, "按鈕線出口", 11.5, 700, C_CABLE)
     sw_ = q(LAYOUT["SWITCH_X"], ol / 2)
-    s.rect(sw_[0] - 26, sw_[1] - 6, 52, 12, "#9AA1AA", INK, rx=2, sw=1)
-    s.text(sw_[0], sw_[1] + 26, "電源開關（可選）", 11, 700, MUTED, "middle")
+    s.rect(sw_[0] - 15, sw_[1] - 6, 30, 12, "#9AA1AA", INK, rx=2, sw=1)
+    s.text(sw_[0], sw_[1] + 26, "主電源開關", 11, 700, INK, "middle")
     # 方向與尺寸
     s.dim_h(q(-ow / 2, 0)[0], q(ow / 2, 0)[0], q(0, -ol / 2)[1] - 26, f"{fmt(round(ow, 1))}")
     s.dim_v(q(ow / 2, 0)[0] + 70, q(0, -ol / 2)[1], q(0, ol / 2)[1], f"{fmt(round(ol, 1))}")
@@ -416,22 +416,23 @@ def make_housing():
     s.poly([pp_(1.2 * k3, -sw_ / 2), pp_(1.2 * k3 + 3.5 * k3, -sw_ / 2), pp_(1.2 * k3 + 3.5 * k3, sw_ / 2),
             pp_(1.2 * k3, sw_ / 2)], "#4B5563")
     cap = P["CAP_D"] * k3
-    s.poly([pp_(pp - 0.2 * k3, -cap / 2), pp_(pp + 1.0 * k3, -cap / 2), pp_(pp + 1.0 * k3, cap / 2),
-            pp_(pp - 0.2 * k3, cap / 2)], AMBER)
     rim = P["RIM"] * k3
+    cap_top = rim + 1.35 * k3                       # 鍵帽圓頂凸出護圈 1.35 mm（邊緣 0.7 mm）
+    s.poly([pp_(pp - 0.2 * k3, -cap / 2), pp_(pp + cap_top, -cap / 2), pp_(pp + cap_top, cap / 2),
+            pp_(pp - 0.2 * k3, cap / 2)], AMBER)
     for sgn in (-1, 1):
-        s.poly([pp_(pp, sgn * cap / 2 + sgn * 1), pp_(pp + 1.0 * k3 + rim, sgn * cap / 2 + sgn * 1),
-                pp_(pp + 1.0 * k3 + rim, sgn * (ph / 2)), pp_(pp, sgn * (ph / 2))], "#7A4200")
+        s.poly([pp_(pp, sgn * cap / 2 + sgn * 1), pp_(pp + rim, sgn * cap / 2 + sgn * 1),
+                pp_(pp + rim, sgn * (ph / 2)), pp_(pp, sgn * (ph / 2))], "#7A4200")
     # 拇指按壓方向
-    tip = pp_(pp + 1.0 * k3 + rim + 4, 0)
-    tail = pp_(pp + 1.0 * k3 + rim + 70, 0)
+    tip = pp_(pp + cap_top + 4, 0)
+    tail = pp_(pp + cap_top + 70, 0)
     s.line([tail, tip], INK, 2)
     s.poly([tip, (tip[0] + 12 * ux_ + 6 * vx_, tip[1] + 12 * uy_ + 6 * vy_),
             (tip[0] + 12 * ux_ - 6 * vx_, tip[1] + 12 * uy_ - 6 * vy_)], INK)
     s.text(tail[0] + 6, tail[1] + 4, "拇指按壓", 12, 700)
     s.text(fx + r + 30, fy - r - 6, f"往掌心傾斜 {fmt(P['POD_TILT'])}°", 11.5, 700, AMBER_DEEP)
     notes = [
-        f"6×6 輕觸開關＋Ø{fmt(P['CAP_D'])} 鍵帽，周圍護圈高 {fmt(P['RIM'])} mm 防握把時誤觸",
+        f"6×6 輕觸開關＋Ø{fmt(P['CAP_D'])} 鍵帽，鍵帽凸出周圍 {fmt(P['RIM'])} mm 低護圈約 0.7 mm",
         f"座體 {fmt(P['POD_L'])}（沿手指）× {fmt(P['POD_H'])} × 凸出 {fmt(P['POD_P'])} mm，底面依手指弧度",
         "縫在手套上（底部縫線孔），線從座體靠手腕端出來",
     ]

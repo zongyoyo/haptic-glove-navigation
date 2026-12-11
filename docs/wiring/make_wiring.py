@@ -36,13 +36,13 @@ WIRE_CM = {
         "btn_sig": 4.5, "btn_gnd": 6.5, "btn_out": 9,
         "led_di": 5, "led_vdd": 3.5, "led_gnd": 3.5,
         "sda": 5.5, "scl": 6, "drv_vin": 5, "drv_gnd": 5,
-        "lra": 4.5, "bat": 3.5,
+        "lra": 4.5, "bat": 4, "bat_sw": 5, "bat_cell": 2.5,
     },
     "right": {
         "btn_sig": 6.5, "btn_gnd": 4.5, "btn_out": 9,
         "led_di": 3, "led_vdd": 5, "led_gnd": 5,
         "sda": 4, "scl": 4.5, "drv_vin": 7, "drv_gnd": 7,
-        "lra": 4.5, "bat": 3.5,
+        "lra": 4.5, "bat": 4, "bat_sw": 5, "bat_cell": 2.5,
     },
 }
 L = WIRE_CM["left"]  # make() 會換成目前這隻手的
@@ -209,15 +209,23 @@ def drv2605(s: Svg, sda_pin_y, scl_pin_y):
 
 
 def battery(s: Svg):
-    # 背面 BAT+ / BAT− 拉到下方電池
-    s.line([(545, BY1), (545, 640)], POWER, 3)
+    # 背面 BAT+ 先經主電源滑動開關，再到電池；BAT− 直接到電池
+    s.line([(545, BY1), (545, 606), (472, 606)], POWER, 3)
+    s.line([(408, 606), (370, 606), (370, 667), (505, 667)], POWER, 3)
     s.line([(595, BY1), (595, 640)], INK, 3)
+    # 滑動開關符號：本體＋撥桿
+    s.rect(408, 594, 64, 24, "#FFFFFF", POWER, rx=4, sw=2)
+    s.rect(424, 600, 16, 12, "#9AA1AA", INK, rx=2, sw=1)
+    s.text(440, 640, "主電源滑動開關", 12, 700, POWER, "middle")
+    s.text(440, 656, "SS12D00，下殼手腕側", 11, 400, MUTED, "middle")
     s.rect(505, 640, 130, 54, "#FFFFFF", LINE)
     s.text(570, 663, "鋰聚合物電池", 13, 700, INK, "middle")
     s.text(570, 682, "3.7 V", 12, 400, MUTED, "middle")
-    s.text(537, 620, "BAT+", 11, 700, POWER, "end")
+    s.text(537, 592, "BAT+", 11, 700, POWER, "end")
     s.text(603, 620, "BAT−", 11, 700, INK)
-    s.length(570, 600, L["bat"], POWER)
+    s.length(508, 622, L["bat_sw"], POWER)
+    s.length(450, 684, L["bat_cell"], POWER)
+    s.length(632, 608, L["bat"], INK, "start")
     s.text(570, 712, "電池線剪到這個長度：一次剪一條，", 11, 400, POWER, "middle")
     s.text(570, 728, "剪刀同時碰到兩條會短路", 11, 400, POWER, "middle")
 
@@ -292,11 +300,12 @@ def make(side: str):
         "ESP32 DevKit 腳位對照見 firmware/README.md",
         "線長＝殼內走線＋約 1.5 cm 餘裕，依 anti/ 的 3D 配置估算",
         "3V3、GND 腳各要焊 2–3 條線，先上錫再一起焊",
+        "BAT+ 串主電源開關；電池出線端朝小指側",
     ]
     if not left:
         items[1] = "接法與左手相同；按鈕事件經 ESP-NOW 交給左手"
     notes(s, items)
-    legend(s, 735, 640)
+    legend(s, 735, 666)
     (OUT / f"wiring_{side}.svg").write_text(s.render(), encoding="utf-8")
 
 

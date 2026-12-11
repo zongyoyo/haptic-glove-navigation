@@ -141,18 +141,27 @@
 <rect x="172" y="625" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#9A5300" stroke-width="1.2"/>
 <text x="198.1" y="638" font-size="11" font-weight="700" fill="#9A5300" text-anchor="middle">4.5 cm</text>
 <text x="110" y="736" font-size="11" font-weight="400" fill="#6B6760" text-anchor="middle">自帶的線剪到這個長度</text>
-<polyline points="545,582 545,640" fill="none" stroke="#D64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="545,582 545,606 472,606" fill="none" stroke="#D64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="408,606 370,606 370,667 505,667" fill="none" stroke="#D64545" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="595,582 595,640" fill="none" stroke="#1B1E22" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="408" y="594" width="64" height="24" rx="4" fill="#FFFFFF" stroke="#D64545" stroke-width="2"/>
+<rect x="424" y="600" width="16" height="12" rx="2" fill="#9AA1AA" stroke="#1B1E22" stroke-width="1"/>
+<text x="440" y="640" font-size="12" font-weight="700" fill="#D64545" text-anchor="middle">主電源滑動開關</text>
+<text x="440" y="656" font-size="11" font-weight="400" fill="#6B6760" text-anchor="middle">SS12D00，下殼手腕側</text>
 <rect x="505" y="640" width="130" height="54" rx="10" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
 <text x="570" y="663" font-size="13" font-weight="700" fill="#1B1E22" text-anchor="middle">鋰聚合物電池</text>
 <text x="570" y="682" font-size="12" font-weight="400" fill="#6B6760" text-anchor="middle">3.7 V</text>
-<text x="537" y="620" font-size="11" font-weight="700" fill="#D64545" text-anchor="end">BAT+</text>
+<text x="537" y="592" font-size="11" font-weight="700" fill="#D64545" text-anchor="end">BAT+</text>
 <text x="603" y="620" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="start">BAT−</text>
-<rect x="543.9" y="591" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
-<text x="570.0" y="604" font-size="11" font-weight="700" fill="#D64545" text-anchor="middle">3.5 cm</text>
+<rect x="489.1" y="613" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="508.0" y="626" font-size="11" font-weight="700" fill="#D64545" text-anchor="middle">5 cm</text>
+<rect x="423.9" y="675" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="450.0" y="688" font-size="11" font-weight="700" fill="#D64545" text-anchor="middle">2.5 cm</text>
+<rect x="632" y="599" width="37.8" height="18" rx="9" fill="#FFFFFF" stroke="#1B1E22" stroke-width="1.2"/>
+<text x="650.9" y="612" font-size="11" font-weight="700" fill="#1B1E22" text-anchor="middle">4 cm</text>
 <text x="570" y="712" font-size="11" font-weight="400" fill="#D64545" text-anchor="middle">電池線剪到這個長度：一次剪一條，</text>
 <text x="570" y="728" font-size="11" font-weight="400" fill="#D64545" text-anchor="middle">剪刀同時碰到兩條會短路</text>
-<rect x="720" y="330" width="370" height="284" rx="14" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
+<rect x="720" y="330" width="370" height="310" rx="14" fill="#FFFFFF" stroke="#DDD8CE" stroke-width="1.5"/>
 <text x="740" y="360" font-size="15" font-weight="700" fill="#9A5300" text-anchor="start">接線重點</text>
 <text x="740" y="390" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 所有 GND 接在一起；3V3 由 XIAO 的 3V3 腳供電</text>
 <text x="740" y="416" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 接法與左手相同；按鈕事件經 ESP-NOW 交給左手</text>
@@ -163,12 +172,13 @@
 <text x="740" y="546" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• ESP32 DevKit 腳位對照見 firmware/README.md</text>
 <text x="740" y="572" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 線長＝殼內走線＋約 1.5 cm 餘裕，依 anti/ 的 3D 配置估算</text>
 <text x="740" y="598" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• 3V3、GND 腳各要焊 2–3 條線，先上錫再一起焊</text>
-<polyline points="745,626 745,638" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="734,638 756,638" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="738,642 752,642" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="742,646 748,646" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="765" y="644" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">＝ 接 XIAO 的 GND</text>
-<rect x="899" y="628" width="46" height="24" rx="12" fill="#D64545"/>
-<text x="922" y="645" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3V3</text>
-<text x="955" y="645" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">＝ 接 XIAO 的 3V3</text>
+<text x="740" y="624" font-size="12.5" font-weight="400" fill="#1B1E22" text-anchor="start">• BAT+ 串主電源開關；電池出線端朝小指側</text>
+<polyline points="745,652 745,664" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="734,664 756,664" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="738,668 752,668" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="742,672 748,672" fill="none" stroke="#1B1E22" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="765" y="670" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">＝ 接 XIAO 的 GND</text>
+<rect x="899" y="654" width="46" height="24" rx="12" fill="#D64545"/>
+<text x="922" y="671" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3V3</text>
+<text x="955" y="671" font-size="12" font-weight="400" fill="#6B6760" text-anchor="start">＝ 接 XIAO 的 3V3</text>
 </svg>

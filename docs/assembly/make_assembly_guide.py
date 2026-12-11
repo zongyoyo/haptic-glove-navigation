@@ -1,6 +1,6 @@
 """產生手套組裝說明書（A4 橫式，HTML → PDF）。
 
-    python anti/assembly/make_assembly_guide.py
+    python docs/assembly/make_assembly_guide.py
 
 1. 用 anti/build_models.py 的零件與 render_previews.py 的渲染器畫出每一步的 3D 圖（img/*.png）
 2. 把標註（引線、箭頭）疊在圖上，排成 guide.html
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent.parent / "anti"))  # 模型程式在 anti/
 
 import build_models as bm  # noqa: E402
 from cad_kernel import Mesh, box, cylinder  # noqa: E402
@@ -45,6 +45,8 @@ grommet = grommet_raw.rotate_y(90.0).translate(P["OUT_W"] / 2.0 - 3.0, bm.CABLE_
 clip = clip_raw.rotate_z(-15.0).translate(+39.5, P["OUT_L"] / 2.0 + P["HOUSING_TO_KNUCKLE"] - 1.5, -5.5)
 elec = {e.name: e for e in bm.build_dummy_electronics()}
 battery, lra = elec["ELEC_LiPo_503035"], elec["ELEC_LRA_Motor"]
+slide = elec["ELEC_SlideSwitch"].copy("slide")
+slide.merge(elec["ELEC_SlideSwitch_lever"])
 xiao = [elec["ELEC_XIAO_PCB"], elec["ELEC_XIAO_USBC"]]
 drv, antenna = elec["ELEC_DRV2605L"], elec["ELEC_FPC_Antenna"]
 led = [elec["ELEC_WS2812B"], elec["ELEC_WS2812B_5050"]]   # Ø10 圓板＋5050 燈珠
@@ -165,7 +167,7 @@ pages.append(f"""
     <h1>機車用觸覺輔助手套<br>組裝說明書</h1>
     <p class="lead">手背主機盒＋食指按鈕座，左右手各一組。<br>本說明以左手示範，右手使用鏡射零件（R_），步驟完全相同。</p>
     <ol class="toc" start="0">
-      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：震動馬達與電池</li>
+      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：馬達、開關、電池</li>
       <li>上層電路板與接線</li><li>上殼內側：導光窗與天線</li><li>合蓋、護套、鎖螺絲</li>
       <li>底墊固定到手套</li><li>按鈕座與走線</li><li>右手與功能測試</li>
     </ol>
@@ -199,7 +201,7 @@ pages.append(f"""
       <h2>電子零件</h2>
       <ul class="parts">
         <li>Seeed XIAO ESP32C3（含附的外接天線）</li><li>DRV2605L 模組</li><li>硬幣型震動馬達（ERM）Ø10</li>
-        <li>WS2812B 圓形小板 Ø10</li><li>鋰聚合物電池 503035</li><li>6×6×5 輕觸開關</li>
+        <li>WS2812B 圓形小板 Ø10</li><li>鋰聚合物電池 503035</li><li>6×6×5 輕觸開關</li><li>SS12D00 滑動開關（主電源）</li>
       </ul>
       <h2>五金耗材</h2>
       <ul class="parts">
@@ -217,14 +219,14 @@ pages.append(f"""
 # ---- 1 按鈕開關接線
 f = Fig("s1_switch", [pod, up(switch, 12), *wires(12)], -140, 26, margin=0.78)
 f.arrow((0, 0, 13.0), (0, 0, 4.2))
-f.label((0, 0, 12 + bm.SW_FLOOR + 3.5), "6×6 輕觸開關\n先剪平四支接腳", 150, -150)
+f.label((0, 0, 12 + bm.SW_FLOOR + 3.5), "6×6 輕觸開關\n接腳往外彎平", 150, -150)
 f.label((-20, 0, wire_z + 12), "兩芯線焊在對角兩腳", -40, -120)
 f.label((-8.0, 0.0, wire_z), "出線槽（朝手腕）", -60, 110)
 step_page("1", "按鈕開關接線", "先把線焊好，再把開關放進按鈕座",
           f, ["L_04 按鈕座", "6×6×5 輕觸開關", "兩芯矽膠線 約 20 cm"],
-          ["剪平開關的四支接腳，只留約 0.5 mm 焊點。",
+          ["四支接腳往外彎平（不用剪），焊點會落在按鈕座下方的走線空間。",
            "紅、黑線各焊一支<b>對角</b>的腳（同一邊的兩腳內部本來就通，接對角才一定是開關的兩端）。",
-           "線從按鈕座的出線槽穿出，開關平放進開關槽。",
+           "線先從上方穿進按鈕座、從出線槽拉出，再把開關對準定位孔放下，接腳從四個缺口通過。",
            "按下開關確認有清脆的段落感，用三用電表量通斷。"],
           ["線要從朝<b>手腕</b>那端的槽出來，之後才接得到主機盒。"])
 
@@ -234,7 +236,7 @@ f.arrow((0, 0, 18.5), (0, 0, 11.0))
 f.arrow((0, 6.5, 27.0), (0, 6.5, 19.5))
 f.label((4.65, 0, 9 + 6.5), "耳片對準兩側卡槽", 170, -40)
 f.label((0, 0, 9 + STEM_TOP), "鍵帽頂在開關按桿上", -200, -60)
-f.label((0, 6.0, 18 + 10.3), "壓框：護圈比鍵帽高 0.8 mm\n防止握把時誤觸", 120, -120)
+f.label((0, 6.0, 18 + bm.RIM_TOP), "壓框：鍵帽凸出護圈 0.7 mm\n摸得出是按鈕", 120, -120)
 step_page("2", "鍵帽與壓框", "鍵帽放進卡槽，再用壓框固定",
           f, ["C_05 鍵帽", "C_06 按鈕壓框", "B7000 或熱熔膠（少量）"],
           ["鍵帽兩側的耳片對準按鈕座的長槽放下，凸條朝上。",
@@ -243,22 +245,25 @@ step_page("2", "鍵帽與壓框", "鍵帽放進卡槽，再用壓框固定",
           ["膠不要流進鍵帽周圍的縫，會把鍵帽黏死。"])
 
 # ---- 3 下殼：LRA 與電池
-f = Fig("s3_lower", [bottom, up(lra, 10), up(battery, 18), up(foam, 26)], -60, 34, margin=0.8)
+f = Fig("s3_lower", [bottom, up(lra, 10), up(slide, 10), up(battery, 18), up(foam, 26)], -60, 34, margin=0.8)
 f.arrow((bm.LRA_CX, bm.LRA_CY, 16.5), (bm.LRA_CX, bm.LRA_CY, 6.0))
+f.arrow((bm.SWITCH_X, -HY + 1.75, 15.5), (bm.SWITCH_X, -HY + 1.75, 6.0))
+f.label((bm.SWITCH_X - 4.3, -HY, 10 + 4.8), "主電源滑動開關\n撥桿穿出手腕側的槽", -80, 120)
 f.arrow((8, 0, 24.5), (8, 0, 8.5))
 f.label((bm.LRA_CX, bm.LRA_CY + 5.0, 10 + 4.9), "震動馬達：黏進圓座\n線從缺口拉出", -60, -150)
 f.label((bm.BAT_X1, bm.BAT_Y1, 18 + 6.3), "鋰電池 503035", 90, -110)
 f.label((bm.BAT_X1, 0, 26 + foam_z + 0.5), "絕緣泡棉 0.5 mm", 120, -60)
 f.label((bm.USB_CX, -HY, 6.0), "手腕側（USB-C 開孔）", 40, 120)
-step_page("3", "下殼：震動馬達與電池", "震動馬達黏在底殼，整個主機盒一起震",
-          f, ["L_02 下殼", "震動馬達", "鋰電池 503035", "絕緣泡棉"],
+step_page("3", "下殼：馬達、開關、電池", "震動馬達黏在底殼；主電源開關卡在手腕側",
+          f, ["L_02 下殼", "震動馬達", "SS12D00 滑動開關", "鋰電池 503035", "絕緣泡棉"],
           ["震動馬達底面塗膠，壓進小指側的圓座，兩條線從缺口拉出。",
-           "電池平放在兩條限位肋之間，線朝手腕側（靠 XIAO）。",
+           "滑動開關撥桿朝外，塞進手腕側小指那半的卡槽，撥桿從壁上的槽穿出。",
+           "電池平放在兩條限位肋之間，出線端朝小指側（靠開關）。",
            "電池上面貼一片絕緣泡棉，和上層電路板隔開。"],
           ["電池不可彎折、刺破；膨脹的電池不要使用。", "震動馬達要黏牢，鬆動會讓震動變弱又有雜音。"])
 
 # ---- 4 上層電路板與接線
-lower_done = [bottom, lra, battery, foam]
+lower_done = [bottom, lra, slide, battery, foam]
 f = Fig("s4_boards", [*lower_done, *[up(m, 14) for m in (*xiao, drv, *led)]], -60, 34, margin=0.8)
 DRV_CX, DRV_CY = (bm.DRV_X0 + bm.DRV_X1) / 2, (bm.DRV_Y0 + bm.DRV_Y1) / 2
 for p0 in ((bm.USB_CX, -4, 26), (DRV_CX, DRV_CY, 25), (bm.LED_CX, bm.LED_CY, 26)):
@@ -275,7 +280,7 @@ wiring = """
 <tr><td>DRV2605L SDA／SCL</td><td>D4／D5</td></tr>
 <tr><td>DRV2605L VIN／GND</td><td>3V3／GND</td></tr>
 <tr><td>馬達兩條線</td><td>DRV OUT+／OUT−</td></tr>
-<tr><td>電池 ＋／−</td><td>背面 BAT+／BAT−</td></tr>
+<tr><td>電池 ＋（經開關）／−</td><td>背面 BAT+／BAT−</td></tr>
 <tr><td>電池分壓（選配）</td><td>D0，燒錄後再接</td></tr>
 </table>
 <p class="small">WS2812B 的 DO 不接。每條線該剪多長標在接線圖 docs/wiring/wiring_left.svg（右手 wiring_right.svg）</p>"""
@@ -303,7 +308,7 @@ step_page("5", "上殼內側：導光窗與天線", "上殼翻過來，從內側
           ["天線只能貼上殼；貼在殼底（電池和手之間）訊號會被吃掉。", "天線不要折，會改變頻率、距離變短。"])
 
 # ---- 6 合蓋、護套、鎖螺絲
-inner_all = [bottom, lra, battery, foam, *xiao, drv, *led]
+inner_all = [bottom, lra, slide, battery, foam, *xiao, drv, *led]
 SCREW_Z = bm.Z_TOP + 20 + 10      # 螺絲懸在上殼上方，箭頭指向耳孔
 screws = [screw(x, y, SCREW_Z) for x, y in bm.LUG_CENTERS]
 gr_ex = grommet.translate(12.0, 0, 0)

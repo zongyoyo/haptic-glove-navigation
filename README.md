@@ -27,7 +27,9 @@ Android App ──BLE──▶ 左手手套（ESP32，主控）──ESP-NOW─�
 
 ## 機構
 
-主機盒放手背、按鈕座在食指近節的拇指側，左右手鏡射對稱。尺寸、SolidWorks 建模流程與待決定事項見 [docs/mechanical/README.md](docs/mechanical/README.md)。
+主機盒放手背、按鈕座在食指近節的拇指側，左右手鏡射對稱。尺寸、SolidWorks 建模流程與待決定事項見 [docs/mechanical/README.md](docs/mechanical/README.md)；3D 列印檔在 [`anti/`](anti/)，組裝步驟見 [組裝說明書](docs/assembly/assembly_guide.pdf)。
+
+所有說明書與圖面的索引：[docs/README.md](docs/README.md)。
 
 ![左右手整體配置](docs/mechanical/layout_hands.svg)
 
@@ -49,8 +51,12 @@ Android App ──BLE──▶ 左手手套（ESP32，主控）──ESP-NOW─�
 | [`android-app/`](android-app/) | Android App（Kotlin、Jetpack Compose） | [README](android-app/README.md) |
 | [`firmware/glove_left/`](firmware/glove_left/) | 左手韌體（Arduino，ESP32／XIAO ESP32C3） | [README](firmware/README.md) |
 | [`firmware/glove_right/`](firmware/glove_right/) | 右手韌體 | [README](firmware/README.md) |
+| [`anti/`](anti/) | 3D 列印模型（STL／3MF）與產生程式 | [README](anti/README.md) |
+| [`docs/`](docs/) | 說明書與圖面（索引） | [README](docs/README.md) |
+| [`docs/assembly/`](docs/assembly/) | 組裝說明書 | [PDF](docs/assembly/assembly_guide.pdf) |
 | [`docs/ble-protocol.md`](docs/ble-protocol.md) | 手機 ↔ 手套 BLE 協定、韌體端規則 | |
 | [`docs/wiring/`](docs/wiring/) | 左右手接線圖（XIAO ESP32C3） | [左手](docs/wiring/wiring_left.svg)・[右手](docs/wiring/wiring_right.svg) |
+| [`docs/mechanical/`](docs/mechanical/) | 機構配置與尺寸 | [README](docs/mechanical/README.md) |
 
 ## 目前進度
 

@@ -20,6 +20,15 @@ Upper-tier layout (rev 2, real parts):
   - The XIAO ESP32C3 FPC antenna is 40 x 20 x 0.2 mm (Seeed spec), not 40 x 8: it covers the knuckle half
     of the ceiling (Y=-3.3..+16.2), so PCB hold-downs moved outside it.
   - Optional power switch moved from the pinky wall to the wrist wall (pinky half), next to USB-C.
+
+Rev 3 (first fit test of printed parts):
+  - Button pod: the switch layer was a 6.3 mm pocket, exactly the switch body, so the switch jammed and there
+    was no room for the leads. The lower layer is now a 13.2 x 9.2 wire bay (1.4 mm walls) with a 3.0 mm cable
+    exit; the shelf above keeps a 6.5 mm locating hole plus lead notches so a wired switch drops in from the top.
+  - Button cap now stands 0.7 mm (edge) / 1.35 mm (dome) proud of the bezel rim instead of sitting 0.8 mm below it.
+  - Main power switch: SS12D00G4 slide switch on the battery + lead, lying on the floor against the wrist wall
+    (pinky half) with its lever through a 4.6 x 1.9 slot in the bottom shell only. Pocket ribs hold the body.
+  - LED diffuser is a hollow 0.6 mm-walled cap (was a 2.6 mm solid plug that swallowed most of the light).
 """
 from __future__ import annotations
 
@@ -143,7 +152,17 @@ BAT_X0, BAT_X1 = HX - 0.25 - P["BAT_L"], HX - 0.25  # -11.75 .. +23.25
 BAT_Y0, BAT_Y1 = -P["BAT_W"] / 2.0, P["BAT_W"] / 2.0
 LRA_CX, LRA_CY = -HX + 0.25 + P["LRA_D"] / 2.0, 0.0  # (-18.25, 0.0)
 CABLE_Y = +10.0                                     # Thumb wall (+X), toward index knuckle
-SWITCH_X = -16.5                                    # Wrist wall (-Y), pinky half: optional power switch
+# Main power switch: SS12D00G4 slide switch (body 8.6 x 3.6 x 3.5, 4 mm lever, 3 pins at 2.5 mm) on battery +.
+# It lies on the floor against the wrist wall (-Y), pinky half, beside the battery's pinky end (X0 = -11.75);
+# the lever points out through the wall and slides along X.  Measure your switch and adjust these.
+SLIDE_L, SLIDE_H, SLIDE_D = 8.6, 3.6, 3.5          # along X (slide direction), Z, Y (depth into the case)
+SLIDE_PINS = 3.5                                    # pins + solder behind the body (+Y)
+SLIDE_LEVER_W, SLIDE_LEVER_T, SLIDE_TRAVEL = 2.0, 1.5, 2.0
+SWITCH_X = -17.6                                    # body X = -21.9 .. -13.3 (0.6 mm from battery incl. rib)
+SWITCH_LEVER_Z = Z_FLOOR + SLIDE_H / 2.0            # 3.0
+SWITCH_SLOT_W = SLIDE_LEVER_W + SLIDE_TRAVEL + 0.6  # 4.6 along X
+SWITCH_SLOT_Z0 = SWITCH_LEVER_Z - SLIDE_LEVER_T / 2.0 - 0.2   # 2.05
+SWITCH_SLOT_Z1 = SWITCH_LEVER_Z + SLIDE_LEVER_T / 2.0 + 0.2   # 3.95
 
 
 # ============================================================== Contour & Stepped-Solid Helpers
@@ -640,7 +659,8 @@ def build_housing_bottom() -> Mesh:
       - Flat floor (1.2 mm) for safe LiPo battery & direct LRA coupling
       - Integrated circular LRA cradle + battery divider/retainers + PCB support pillars
       - Rain-lip interlocking upper rim (0.85 mm wide, +1.0 mm tall)
-      - Exact cutouts: USB-C lower U-slot, thumb-side cable grommet U-slot, wrist-side switch slot
+      - Exact cutouts: USB-C lower U-slot, thumb-side cable grommet U-slot, main power switch lever slot
+      - SS12D00 slide-switch pocket on the floor against the wrist wall (pinky half)
       - 4 integrated exterior M2 pilot-hole lugs starting above the 1.6 mm TPU cradle rim
     """
     ow, ol = P["OUT_W"], P["OUT_L"]
@@ -650,13 +670,14 @@ def build_housing_bottom() -> Mesh:
     # Cutout definitions
     usb_cut = ("S", USB_CX - P["USB_OPEN_W"] / 2.0, USB_CX + P["USB_OPEN_W"] / 2.0)  # 7.65..20.15
     cab_cut = ("E", CABLE_Y - 2.2, CABLE_Y + 2.2)                                     # 7.8..12.2
-    sw_cut = ("S", SWITCH_X - 4.0, SWITCH_X + 4.0)                                    # -20.5..-12.5
+    sw_cut = ("S", SWITCH_X - SWITCH_SLOT_W / 2.0, SWITCH_X + SWITCH_SLOT_W / 2.0)   # -19.9..-15.3
 
     # Main wall bands from Z = 1.2 (floor top) to Z = 7.7 (split plane)
     z_bands = [
-        (Z_FLOOR, 5.6, []),
-        (5.6, 6.2, [usb_cut, cab_cut]),
-        (6.2, Z_SPLIT, [usb_cut, cab_cut, sw_cut]),
+        (Z_FLOOR, SWITCH_SLOT_Z0, []),
+        (SWITCH_SLOT_Z0, SWITCH_SLOT_Z1, [sw_cut]),   # slide-switch lever slot (bottom shell only)
+        (SWITCH_SLOT_Z1, 5.6, []),
+        (5.6, Z_SPLIT, [usb_cut, cab_cut]),
     ]
     wall_mesh, outer_loop, inner_loop = _build_slotted_wall_ring(
         ow, ol, r_out, iw, il, r_in, z_bands, cap_bottom=False, cap_top=True,
@@ -687,7 +708,7 @@ def build_housing_bottom() -> Mesh:
     lip_w, lip_l, lip_r = iw + 1.7, il + 1.7, r_in + 0.85
     lip_mesh, _, _ = _build_slotted_wall_ring(
         lip_w, lip_l, lip_r, iw, il, r_in,
-        [(Z_SPLIT, Z_SPLIT + 0.9, [usb_cut, cab_cut, sw_cut])],
+        [(Z_SPLIT, Z_SPLIT + 0.9, [usb_cut, cab_cut])],
         cap_bottom=True, cap_top=True,
         name="rain_lip", color="#1E293B",
     )
@@ -726,6 +747,15 @@ def build_housing_bottom() -> Mesh:
     for px, py in [(-21.5, 8.0), (-21.5, 13.5), (-15.0, 13.5)]:
         m.merge(cylinder(px, py, Z_FLOOR - 0.1, Z_PCB, 1.6, segs=20, name="pcb_post"))
 
+    # --- Internal feature 4: slide-switch pocket (body pressed against the wrist wall, lever through the slot) ---
+    # End stops at both X ends of the body, and two back posts outside the pin row (pins at +-2.5 mm).
+    sx0, sx1 = SWITCH_X - SLIDE_L / 2.0 - 0.15, SWITCH_X + SLIDE_L / 2.0 + 0.15
+    sy_back = -HY + SLIDE_D + 0.15
+    for xa, xb in ((sx0 - 0.8, sx0), (sx1, sx1 + 0.8)):
+        m.merge(box(xa, -HY - 0.2, Z_FLOOR - 0.1, xb, -HY + SLIDE_D - 0.5, Z_FLOOR + 3.0, name="sw_end_stop"))
+    for xa, xb in ((sx0, sx0 + 1.1), (sx1 - 1.1, sx1)):
+        m.merge(box(xa, sy_back, Z_FLOOR - 0.1, xb, sy_back + 0.8, Z_FLOOR + 2.6, name="sw_back_post"))
+
     # --- 4 Exterior M2 Screw Lugs (start at Z = 1.9 above TPU 1.6 mm cradle rim, up to Z_SPLIT = 7.7) ---
     # Each circular lug (R=3.0) embeds 1.5 mm into the 1.8 mm housing wall (0.3 mm clear of inner cavity)
     for i, (lx, ly) in enumerate(LUG_CENTERS):
@@ -745,7 +775,7 @@ def build_housing_top() -> Mesh:
       - Ø6.2 mm LED diffuser window over the round WS2812B (-3.0, -10.5), Ø7.8 counterbore + light shroud
       - Internal FPC antenna locating rib at the wrist edge of the 40 x 20 antenna (knuckle half of ceiling)
       - PCB hold-down ribs pressing gently on XIAO & DRV2605L
-      - Exact cutouts: USB-C upper U-slot, cable grommet upper U-slot, optional power switch slot
+      - Exact cutouts: USB-C upper U-slot, cable grommet upper U-slot
       - 4 integrated exterior M2 clearance lugs with flush countersunk pockets
     """
     ow, ol = P["OUT_W"], P["OUT_L"]
@@ -754,21 +784,19 @@ def build_housing_top() -> Mesh:
 
     usb_cut = ("S", USB_CX - P["USB_OPEN_W"] / 2.0, USB_CX + P["USB_OPEN_W"] / 2.0)
     cab_cut = ("E", CABLE_Y - 2.2, CABLE_Y + 2.2)
-    sw_cut = ("S", SWITCH_X - 4.0, SWITCH_X + 4.0)
 
     # Lower rain-lip outer skirt (Z = 7.7 to 8.8): inner cavity is wider by 1.05 mm to receive bottom rain-lip!
     groove_w, groove_l, groove_r = iw + 2.1, il + 2.1, r_in + 1.05
     skirt_mesh, _, _ = _build_slotted_wall_ring(
         ow, ol, r_out, groove_w, groove_l, groove_r,
-        [(Z_SPLIT, 8.8, [usb_cut, cab_cut, sw_cut])],
+        [(Z_SPLIT, 8.8, [usb_cut, cab_cut])],
         cap_bottom=True, cap_top=True,
         name="top_skirt", color="#334155",
     )
 
     # Upper main walls (Z = 8.75 to Z_CEIL = 12.7)
     upper_bands = [
-        (8.75, 9.2, [usb_cut, cab_cut, sw_cut]),
-        (9.2, 9.9, [usb_cut, cab_cut]),
+        (8.75, 9.9, [usb_cut, cab_cut]),
         (9.9, 12.6, [usb_cut]),
         (12.6, Z_CEIL + 0.05, []),
     ]
@@ -857,6 +885,9 @@ R_FINGER_SADDLE = P["IDX_W"] / 2.0 + P["GLOVE_T"]  # 9.5 + 1.2 = 10.7 mm
 SW_FLOOR = 1.5                      # switch seat floor (w)
 STEM_TOP = SW_FLOOR + P["SW_H"]     # 6.5: tip of a 6x6x5 tactile switch stem
 CAP_UNDER = STEM_TOP - 0.75         # 5.75: cap underside, 0.5 mm above the 5.25 shelf
+RIM_TOP = P["POD_P"] + P["RIM"]     # 9.3: bezel guard rim top
+CAP_EDGE = RIM_TOP + 0.7            # 10.0: cap cylinder top, 0.7 mm proud of the rim
+CAP_TOP = CAP_EDGE + 0.65           # 10.65: dome top (ridge +0.3 above)
 
 
 def _finger_saddle_drop(v: float) -> float:
@@ -874,8 +905,9 @@ def build_button_pod_base() -> Mesh:
       Z (w): press axis outward from finger surface (R = 10.7 mm concave saddle underneath)
     Features:
       - Concave R = 10.7 mm finger-hugging saddle with 6 stitch/cord holes
-      - 6.3 x 6.3 mm pocket for 6x6x5 tactile switch + side lead reliefs
-      - Wrist-facing (-X) Ø2.4 mm cable exit channel
+      - 13.2 x 9.2 mm wire bay under the switch (room for bent leads, solder joints and the cable loop)
+      - Shelf with a 6.5 x 6.5 locating hole + lead notches: the wired switch drops in from the top
+      - Wrist-facing (-X) 3.0 mm cable exit channel
       - Anti-rotation retention-tab chamber for captive button cap
       - Alignment step on top for C_06_button_pod_bezel
     """
@@ -925,39 +957,31 @@ def build_button_pod_base() -> Mesh:
     # construct the C-shaped cross-section (pod_outer with the -X channel cut right into the boundary!).
     # Wait: let's build the exact C-shaped 2D polygon for w = 1.45..4.0!
     c_poly: list[Vec2] = []
-    # Trace outer perimeter starting from wrist wall (-8.0, +1.2) CCW around to (-8.0, -1.2), then inward into switch cavity!
+    # Outer pod outline (16 x 12, r 2.8) open on the wrist (-X) side, then the wire bay (outline offset by
+    # 1.4 mm -> 13.2 x 9.2, r 1.4) traced back the other way, so the bay and the exit channel are one opening.
     hx, hy, r = P["POD_L"] / 2.0, P["POD_H"] / 2.0, 2.8  # 8.0, 6.0, 2.8
-    ch_hy = 1.2  # 2.4 mm wide cable exit channel on -X (wrist) wall
+    ch_hy = 1.5  # 3.0 mm wide cable exit channel on -X (wrist) wall (cable Ø1.8)
+    wall = 1.4
+    bx, by, br = hx - wall, hy - wall, r - wall          # 6.6, 4.6, 1.4
 
     def arc(ox, oy, rad, a0, a1, n=8):
         return [(ox + rad * math.cos(a0 + (a1 - a0) * i / n), oy + rad * math.sin(a0 + (a1 - a0) * i / n))
                 for i in range(n + 1)]
 
-    # Start at (-hx, -ch_hy) -> SW corner -> S edge -> SE corner -> E edge -> NE corner -> N edge -> NW corner -> (-hx, +ch_hy)
     c_poly.append((-hx, -ch_hy))
     c_poly.extend(arc(-hx + r, -hy + r, r, math.pi, 1.5 * math.pi, 6))
     c_poly.extend(arc(+hx - r, -hy + r, r, -math.pi / 2, 0.0, 6))
     c_poly.extend(arc(+hx - r, +hy - r, r, 0.0, math.pi / 2, 6))
     c_poly.extend(arc(-hx + r, +hy - r, r, math.pi / 2, math.pi, 6))
     c_poly.append((-hx, +ch_hy))
-    # Now go inward into the 6.3x6.3 switch cavity (with lead reliefs to ±4.2 along X, ±2.2 along Y)
-    sw_h = 3.15
-    c_poly.extend([
-        (-4.2, +ch_hy),
-        (-4.2, +2.2),
-        (-sw_h, +2.2),
-        (-sw_h, +sw_h),
-        (+sw_h, +sw_h),
-        (+sw_h, +2.2),
-        (+4.2, +2.2),
-        (+4.2, -2.2),
-        (+sw_h, -2.2),
-        (+sw_h, -sw_h),
-        (-sw_h, -sw_h),
-        (-sw_h, -2.2),
-        (-4.2, -2.2),
-        (-4.2, -ch_hy),
-    ])
+    # Wire bay, clockwise from the channel's +v edge
+    c_poly.append((-bx, +ch_hy))
+    c_poly.extend(arc(-bx + br, +by - br, br, math.pi, math.pi / 2, 4))
+    c_poly.extend(arc(+bx - br, +by - br, br, math.pi / 2, 0.0, 4))
+    c_poly.extend(arc(+bx - br, -by + br, br, 0.0, -math.pi / 2, 4))
+    c_poly.extend(arc(-bx + br, -by + br, br, -math.pi / 2, -math.pi, 4))
+    c_poly.append((-bx, -ch_hy))
+    sw_h = 3.25  # 6.5 mm locating hole for the 6.0 mm switch body
     # Deduplicate near-identical consecutive points
     clean_c: list[Vec2] = []
     for p in c_poly:
@@ -988,8 +1012,12 @@ def build_button_pod_base() -> Mesh:
         a = math.pi + a_t + (math.pi - 2 * a_t) * k / 12
         chamber_hole.append((r_ch * math.cos(a), r_ch * math.sin(a)))
 
-    # Switch-shoulder shelf (w = 4.0 to 5.2): closes roof of cable channel, leaves 6.3x6.3 switch open
-    sw_hole = rect_pts(-sw_h, -sw_h, +sw_h, +sw_h)
+    # Switch-shoulder shelf (w = 4.0 to 5.25): roofs the wire bay, 6.5 mm locating hole + lead notches
+    nu, nv0, nv1 = 4.6, 1.45, 3.05  # lead notches: legs (+wire) pass through at v = +-2.25
+    sw_hole = [(-sw_h, -sw_h), (sw_h, -sw_h), (sw_h, -nv1), (nu, -nv1), (nu, -nv0), (sw_h, -nv0),
+               (sw_h, nv0), (nu, nv0), (nu, nv1), (sw_h, nv1), (sw_h, sw_h), (-sw_h, sw_h),
+               (-sw_h, nv1), (-nu, nv1), (-nu, nv0), (-sw_h, nv0), (-sw_h, -nv0), (-nu, -nv0),
+               (-nu, -nv1), (-sw_h, -nv1)]
     m.merge(extrude_poly(pod_outer, 4.0, 5.25, holes=[sw_hole], name="pod_sw_shelf", color="#9A5300"))
     # Cap-tab chamber (w = 5.2 to 7.2): holds the anti-rotation cap tabs!
     m.merge(extrude_poly(pod_outer, 5.2, 7.2, holes=[chamber_hole], name="pod_cap_chamber", color="#9A5300"))
@@ -999,7 +1027,7 @@ def build_button_pod_base() -> Mesh:
 def build_button_cap() -> Mesh:
     """Ergonomic Ø9.0 mm tactile button cap with captive ±X anti-rotation tabs,
     internal Ø3.7 mm tactile switch stem socket, and domed tactile locator bar.
-    Local coords match pod base (w = 5.3..9.5 mm)."""
+    Local coords match pod base (w = 5.75..10.95 mm); stands proud of the bezel rim (RIM_TOP = 9.3)."""
     m = Mesh("C_05_button_cap", "#F2A31B")
     r_cap = P["CAP_D"] / 2.0  # 4.5 mm
 
@@ -1011,10 +1039,10 @@ def build_button_cap() -> Mesh:
     profile: list[tuple[float, float]] = [
         (1.85, CAP_UNDER),
         (r_cap, CAP_UNDER),
-        (r_cap, 8.9),
-        (r_cap - 0.35, 9.25),
-        (r_cap - 1.2, 9.45),
-        (0.0, 9.55),
+        (r_cap, CAP_EDGE),
+        (r_cap - 0.35, CAP_EDGE + 0.35),
+        (r_cap - 1.2, CAP_TOP - 0.1),
+        (0.0, CAP_TOP),
         (0.0, STEM_TOP),
         (1.85, STEM_TOP),
     ]
@@ -1026,13 +1054,13 @@ def build_button_cap() -> Mesh:
     m.merge(extrude_poly(rounded_rect_pts(2.4, 3.8, 0.6, -4.65, 0.0, 5), CAP_UNDER + 0.05, 7.1, name="cap_tab_n", color="#F2A31B"))
 
     # 3. Subtle tactile locator ridge on top of cap (blind touch recognition while riding!)
-    m.merge(extrude_poly(pill_pts(0.0, 0.0, 5.0, 1.1, vertical=False, segs=6), 9.35, 9.85, name="cap_ridge", color="#F2A31B"))
+    m.merge(extrude_poly(pill_pts(0.0, 0.0, 5.0, 1.1, vertical=False, segs=6), CAP_TOP - 0.2, CAP_TOP + 0.3, name="cap_ridge", color="#F2A31B"))
     return m
 
 
 def build_button_pod_bezel() -> Mesh:
-    """Retaining bezel & anti-accidental-press guard rim (RIM = 0.8 mm proud of button cap).
-    Local coords: w = 7.2 to 10.35 mm (main body to POD_P = 8.5 mm, guard rim to 10.35 mm)."""
+    """Retaining bezel with a low 0.8 mm guard rim; the cap stands 0.7 mm proud of it so it reads as a button.
+    Local coords: w = 7.2 to 9.3 mm (main body to POD_P = 8.5 mm, guard rim to RIM_TOP = 9.3 mm)."""
     m = Mesh("C_06_button_pod_bezel", "#7A4200")
     pod_outer = rounded_rect_pts(P["POD_L"], P["POD_H"], 2.8, 0.0, 0.0, 8)
     cap_bore = circle_pts(0.0, 0.0, (P["CAP_D"] + 0.6) / 2.0, 36)  # Ø9.6 mm bore
@@ -1041,13 +1069,13 @@ def build_button_pod_bezel() -> Mesh:
     # (Clean collar: w = 7.2 to 8.5 = POD_P)
     m.merge(extrude_poly(pod_outer, 7.2, P["POD_P"] + 0.05, holes=[cap_bore], name="bezel_main", color="#7A4200"))
 
-    # 2. Chamfered Anti-Accidental-Press Guard Rim (w = 8.5 to 10.35 = 0.8 mm above cap top 9.55 mm!)
+    # 2. Chamfered guard rim (w = 8.5 to 9.3); the cap edge is at 10.0 and its dome at 10.65
     # Outer tapers slightly inward by 0.6 mm for thumb comfort; inner opening flares gently outward
     rim_lo_out = rounded_rect_pts(P["POD_L"], P["POD_H"], 2.8, 0.0, 0.0, 8)
     rim_hi_out = rounded_rect_pts(P["POD_L"] - 1.2, P["POD_H"] - 1.0, 2.4, 0.0, 0.0, 8)
     rim_lo_in = ensure_cw(circle_pts(0.0, 0.0, 4.8, 36))
     rim_hi_in = ensure_cw(circle_pts(0.0, 0.0, 5.15, 36))
-    z0, z1 = P["POD_P"], 9.55 + P["RIM"]  # 8.5 to 10.35 mm
+    z0, z1 = P["POD_P"], RIM_TOP  # 8.5 to 9.3 mm
 
     rim = Mesh("bezel_guard_rim", "#7A4200")
     vb, tb = triangulate_2d(rim_lo_out, [rim_lo_in])
@@ -1075,16 +1103,19 @@ def build_button_pod_bezel() -> Mesh:
 
 # ============================================================== Part 7-9: Diffuser, Grommet, Clip
 def build_led_diffuser() -> Mesh:
-    """Translucent PETG/PLA LED light-pipe diffuser (Ø6.0 mm window + internal Ø7.5 flange + 0.7 mm dome)."""
+    """Translucent LED diffuser cap: hollow, 0.6 mm walls, so light only crosses ~0.6 mm of plastic.
+    Ø7.5 x 0.6 flange seats in the Ø7.8 counterbore; Ø5.9 shaft through the Ø6.2 window; 0.3 mm dome."""
     profile = [
-        (0.0, 0.0),
-        (3.75, 0.0),    # Internal flange Ø7.5 mm (seats in Ø7.8 counterbore)
-        (3.75, 0.70),
-        (2.95, 0.70),   # Shaft Ø5.9 mm (passes through Ø6.2 aperture)
-        (2.95, 1.85),   # Flush with outer roof (1.8 mm roof thickness)
-        (2.70, 2.20),   # Smooth peripheral-visibility micro-dome
-        (1.80, 2.48),
-        (0.0, 2.58),
+        (2.35, 0.0),    # hollow inside: Ø4.7 air column straight up from the LED
+        (3.75, 0.0),    # flange Ø7.5
+        (3.75, 0.60),
+        (2.95, 0.60),   # shaft Ø5.9
+        (2.95, 1.85),   # flush with the roof
+        (2.70, 2.00),
+        (1.60, 2.10),
+        (0.0, 2.15),    # dome top, 0.3 mm above the roof
+        (0.0, 1.55),    # inner roof: 0.6 mm thick at the centre
+        (2.35, 1.55),
     ]
     return revolve_profile(profile, segs=40, name="C_07_led_diffuser", color="#FDE68A")
 
@@ -1151,6 +1182,12 @@ def build_dummy_electronics() -> list[Mesh]:
                           name="ELEC_WS2812B", color="#1B1E22"))
     elems.append(box(LED_CX - 2.5, LED_CY - 2.5, Z_PCB + 1.2, LED_CX + 2.5, LED_CY + 2.5, Z_PCB + P["LED_H"],
                      name="ELEC_WS2812B_5050", color="#F5F1E6"))
+    # Main power slide switch SS12D00G4 (body + lever through the wrist wall)
+    elems.append(box(SWITCH_X - SLIDE_L / 2.0, -HY, Z_FLOOR, SWITCH_X + SLIDE_L / 2.0, -HY + SLIDE_D,
+                     Z_FLOOR + SLIDE_H, name="ELEC_SlideSwitch", color="#475569"))
+    elems.append(box(SWITCH_X - SLIDE_LEVER_W / 2.0 - SLIDE_TRAVEL / 2.0, -HY - P["WALL"] - 2.2,
+                     SWITCH_LEVER_Z - SLIDE_LEVER_T / 2.0, SWITCH_X + SLIDE_LEVER_W / 2.0 - SLIDE_TRAVEL / 2.0, -HY,
+                     SWITCH_LEVER_Z + SLIDE_LEVER_T / 2.0, name="ELEC_SlideSwitch_lever", color="#E2E8F0"))
     # External FPC Antenna (40 x 20 x 0.2 mm + tape, stuck to the ceiling)
     elems.append(box(ANT_X0, ANT_Y0, Z_CEIL - 0.4, ANT_X1, ANT_Y1, Z_CEIL - 0.1,
                      name="ELEC_FPC_Antenna", color="#B45309"))

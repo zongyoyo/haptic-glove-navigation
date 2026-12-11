@@ -49,9 +49,9 @@
   },
   {
     "name": "L_02_housing_bottom",
-    "verts": 1214,
-    "tris": 2388,
-    "volume_mm3": 5054.41,
+    "verts": 1322,
+    "tris": 2596,
+    "volume_mm3": 5087.02,
     "size_mm": [
       59.6,
       41.1,
@@ -73,9 +73,9 @@
   },
   {
     "name": "L_03_housing_top",
-    "verts": 1828,
-    "tris": 3632,
-    "volume_mm3": 4938.27,
+    "verts": 1720,
+    "tris": 3420,
+    "volume_mm3": 4951.35,
     "size_mm": [
       59.6,
       41.1,
@@ -97,9 +97,9 @@
   },
   {
     "name": "L_04_button_pod_base",
-    "verts": 3482,
-    "tris": 6980,
-    "volume_mm3": 1224.14,
+    "verts": 3530,
+    "tris": 7076,
+    "volume_mm3": 1039.19,
     "size_mm": [
       12.44,
       18.4,
@@ -169,9 +169,9 @@
   },
   {
     "name": "R_02_housing_bottom",
-    "verts": 1214,
-    "tris": 2388,
-    "volume_mm3": 5054.41,
+    "verts": 1322,
+    "tris": 2596,
+    "volume_mm3": 5087.02,
     "size_mm": [
       59.6,
       41.1,
@@ -193,9 +193,9 @@
   },
   {
     "name": "R_03_housing_top",
-    "verts": 1828,
-    "tris": 3632,
-    "volume_mm3": 4938.27,
+    "verts": 1720,
+    "tris": 3420,
+    "volume_mm3": 4951.35,
     "size_mm": [
       59.6,
       41.1,
@@ -217,9 +217,9 @@
   },
   {
     "name": "R_04_button_pod_base",
-    "verts": 3482,
-    "tris": 6980,
-    "volume_mm3": 1224.14,
+    "verts": 3530,
+    "tris": 7076,
+    "volume_mm3": 1039.19,
     "size_mm": [
       12.44,
       18.4,
@@ -243,11 +243,11 @@
     "name": "C_05_button_cap",
     "verts": 394,
     "tris": 772,
-    "volume_mm3": 247.37,
+    "volume_mm3": 317.06,
     "size_mm": [
       11.7,
       9.0,
-      4.1
+      5.2
     ],
     "bounds_min": [
       -5.85,
@@ -257,7 +257,7 @@
     "bounds_max": [
       5.85,
       4.5,
-      4.1
+      5.2
     ],
     "duplicate_half_edges": 0,
     "boundary_half_edges": 0,
@@ -267,11 +267,11 @@
     "name": "C_06_button_pod_bezel",
     "verts": 288,
     "tris": 576,
-    "volume_mm3": 326.31,
+    "volume_mm3": 227.76,
     "size_mm": [
       16.0,
       12.0,
-      3.15
+      2.1
     ],
     "bounds_min": [
       -8.0,
@@ -281,7 +281,7 @@
     "bounds_max": [
       8.0,
       6.0,
-      3.15
+      2.1
     ],
     "duplicate_half_edges": 0,
     "boundary_half_edges": 0,
@@ -289,13 +289,13 @@
   },
   {
     "name": "C_07_led_diffuser",
-    "verts": 242,
-    "tris": 480,
-    "volume_mm3": 75.69,
+    "verts": 322,
+    "tris": 640,
+    "volume_mm3": 39.01,
     "size_mm": [
       7.5,
       7.5,
-      2.58
+      2.15
     ],
     "bounds_min": [
       -3.75,
@@ -305,7 +305,7 @@
     "bounds_max": [
       3.75,
       3.75,
-      2.58
+      2.15
     ],
     "duplicate_half_edges": 0,
     "boundary_half_edges": 0,
