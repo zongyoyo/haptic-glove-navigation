@@ -154,10 +154,23 @@ void handleSerial(uint32_t now) {
       uint8_t ev = (count == 'L' || count == 'l') ? ClickButton::LONG : (uint8_t)(count - '0');
       onButton((side == 'L' || side == 'l') ? proto::BUTTON_LEFT : proto::BUTTON_RIGHT, ev);
     } else if (strcmp(line, "status") == 0) {
-      Serial.printf("BLE=%s 提示階段=%u 手機=%u 電量=%u DRV2605L=%s\n", ble_link::connected() ? "已連線" : "未連線",
-                    cue.stage(), phoneState, batteryPercent, haptics.hasDriver() ? "有" : "無");
+      Serial.printf("BLE=%s 提示階段=%u 手機=%u 電量=%u DRV2605L=%s 馬達=%s\n", ble_link::connected() ? "已連線" : "未連線",
+                    cue.stage(), phoneState, batteryPercent, haptics.hasDriver() ? "有" : "無", haptics.isLra() ? "LRA" : "ERM");
+      espnow_link::Stats st = espnow_link::stats();
+      Serial.printf("ESP-NOW 轉送=%lu 失敗=%lu 收到右手=%lu\n", (unsigned long)st.sent, (unsigned long)st.failed,
+                    (unsigned long)st.received);
+    } else if (strcmp(line, "motor lra") == 0 || strcmp(line, "motor erm") == 0) {
+      haptics.stop();
+      haptics.calibrate(line[6] == 'l', true);  // 會震約 1 秒；改 config.h 的 HAPTIC_MOTOR_LRA 才會在開機時記住
+    } else if (strncmp(line, "freq ", 5) == 0) {
+      haptics.setOpenLoop((uint16_t)atoi(line + 5));  // 0 = 閉迴路
+    } else if (strncmp(line, "buzz", 4) == 0) {
+      unsigned amp = 255;
+      sscanf(line, "buzz %u", &amp);
+      HapticSegment buzz[1] = {{1000, (uint8_t)min(amp, 255u)}};
+      haptics.play(buzz, 1, false);
     } else if (line[0] != 0) {
-      Serial.println("指令：nav <stage> <hand> [dist] | phone <0|1|2> | btn <L|R> <1|2|3|L> | status");
+      Serial.println("指令：nav <stage> <hand> [dist] | phone <0|1|2> | btn <L|R> <1|2|3|L> | buzz [0-255] | motor <lra|erm> | freq <Hz|0> | status");
     }
   }
 }

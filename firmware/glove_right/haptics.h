@@ -26,10 +26,18 @@ class Haptics {
   bool playing() const { return playing_; }
   void update(uint32_t now);
 
+  /** 設定馬達類型並自動校正（馬達會震約 1 秒）；force = false 時沿用已存的校正值。lra = false 為 ERM 偏心轉子馬達（開迴路，不校正）。回傳校正是否成功。 */
+  bool calibrate(bool lra, bool force = false);
+  bool isLra() const { return lra_; }
+  /** LRA 開迴路固定頻率驅動（hz = 0 回到閉迴路）。 */
+  void setOpenLoop(uint16_t hz);
+
   bool hasDriver() const { return drv_; }
   bool available() const { return drv_ || pwmPin_ >= 0; }
 
  private:
+  bool probe(bool verbose);
+  void enterRtp();
   void output(uint8_t amp);
   bool writeReg(uint8_t reg, uint8_t value);
   int readReg(uint8_t reg);
@@ -41,6 +49,12 @@ class Haptics {
   bool playing_ = false;
   uint32_t segStart_ = 0;
   bool drv_ = false;
+  bool lra_ = true;
   int pwmPin_ = -1;
   int lastAmp_ = -1;
+  int sda_ = -1;
+  int scl_ = -1;
+  bool needRecover_ = false;
+  uint32_t lastRecoverMs_ = 0;
+  uint32_t lastIdleRefreshMs_ = 0;
 };

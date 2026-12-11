@@ -18,4 +18,12 @@ bool forward(const uint8_t* packet, size_t len);
 /** 在 loop() 取出一包右手送來的封包（目前只有按鈕事件）。 */
 bool poll(Packet& out);
 
+/** 轉送統計（除錯用）：送出呼叫次數、送出失敗次數（呼叫失敗或 MAC 層回報失敗）、收到右手封包數。 */
+struct Stats {
+  uint32_t sent;
+  uint32_t failed;
+  uint32_t received;
+};
+Stats stats();
+
 }  // namespace espnow_link

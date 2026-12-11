@@ -42,8 +42,21 @@ static const uint8_t RIGHT_GLOVE_MAC[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 // 有 DRV2605L 就用它驅動 LRA；偵測不到時，若有設定 HAPTIC_PWM_PIN 就改用 PWM 直接驅動
 // （ERM 偏心馬達＋電晶體，原型測試用）。-1 表示不使用。
 #define HAPTIC_PWM_PIN -1
-#define HAPTIC_STRENGTH 230  // 震動強度 0–255
+#define HAPTIC_STRENGTH 255  // 震動強度 0–255（實際最大電壓由下面的 LRA 設定決定）
 #define HAPTIC_TICK_STRENGTH 160  // 按鈕回饋的輕震強度
+
+// 馬達類型：0 = ERM 偏心轉子馬達（直流驅動，開迴路），1 = LRA 線性諧振馬達（交流驅動，開機自動校正）。
+// 硬幣型的兩種外觀幾乎一樣。實測（2026-12-10）我們買的 Ø10 硬幣馬達是 ERM：用 LRA 模式震感偏弱、校正量到的共振頻率每次都不同。
+// 不確定時用序列埠 motor lra／motor erm 各試一次：ERM 模式下真正的 LRA 只會「喀」一下不會持續震。
+#define HAPTIC_MOTOR_LRA 0
+#define ERM_RATED_V 3.0f  // ERM 額定電壓（硬幣型 ERM 常見 3 V）
+#define ERM_PEAK_V 3.3f   // ERM 最大電壓：HAPTIC_STRENGTH 255 時的電壓（受 DRV2605L 供電電壓限制）
+
+// 以下只在 HAPTIC_MOTOR_LRA 1 時使用：LRA 驅動電壓（閉迴路＋開機自動校正，開機時會震約 1 秒）。
+// 想再強一點：把 LRA_RATED_VRMS 往上調（每次 +0.2），但不要超過馬達規格書的最大電壓，太高會過熱、縮短壽命。
+#define LRA_RATED_VRMS 2.0f  // 額定驅動電壓（常見硬幣型 LRA 為 1.8–2.0 Vrms）
+#define LRA_PEAK_V 3.0f      // 啟動／煞車時的最大電壓
+#define LRA_FREQ_HZ 200      // 預估共振頻率；校正會自己找實際值（開機訊息會印出）
 
 // ---------------- 電池 ----------------
 #define BATTERY_ENABLED 0        // 接好分壓電路後改成 1

@@ -16,7 +16,7 @@
 ```
 Android App ──BLE──▶ 左手手套（ESP32，主控）──ESP-NOW──▶ 右手手套（ESP32-C3）
   讀取 Google Maps        左手按鈕（播放）→ BLE HID 媒體鍵     ◀── 右手按鈕事件（音量）
-  導航通知                震動（LRA＋DRV2605L）＋燈號（WS2812B）  震動＋燈號
+  導航通知                震動（ERM＋DRV2605L）＋燈號（WS2812B）  震動＋燈號
 ```
 
 ## 接線

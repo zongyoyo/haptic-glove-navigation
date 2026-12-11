@@ -119,13 +119,24 @@ void handleSerial(uint32_t now) {
     } else if (sscanf(line, "btn %c", &count) == 1 && strchr("123Ll", count)) {
       onButton((count == 'L' || count == 'l') ? ClickButton::LONG : (uint8_t)(count - '0'));
     } else if (strcmp(line, "status") == 0) {
-      Serial.printf("左手連線=%s 提示階段=%u 收到=%lu 丟棄=%lu 電量=%u DRV2605L=%s\n",
+      Serial.printf("左手連線=%s 提示階段=%u 收到=%lu 丟棄=%lu 電量=%u DRV2605L=%s 馬達=%s\n",
                     cue.linkAlive() ? "是" : "否", cue.stage(), (unsigned long)packetsReceived,
-                    (unsigned long)espnow_rx::rejectedCount(), batteryPercent, haptics.hasDriver() ? "有" : "無");
+                    (unsigned long)espnow_rx::rejectedCount(), batteryPercent, haptics.hasDriver() ? "有" : "無",
+                    haptics.isLra() ? "LRA" : "ERM");
     } else if (strcmp(line, "mac") == 0) {
       Serial.printf("本機 MAC：%s\n", WiFi.macAddress().c_str());
+    } else if (strcmp(line, "motor lra") == 0 || strcmp(line, "motor erm") == 0) {
+      haptics.stop();
+      haptics.calibrate(line[6] == 'l', true);  // 會震約 1 秒；改 config.h 的 HAPTIC_MOTOR_LRA 才會在開機時記住
+    } else if (strncmp(line, "freq ", 5) == 0) {
+      haptics.setOpenLoop((uint16_t)atoi(line + 5));  // 0 = 閉迴路
+    } else if (strncmp(line, "buzz", 4) == 0) {
+      unsigned amp = 255;
+      sscanf(line, "buzz %u", &amp);
+      HapticSegment buzz[1] = {{1000, (uint8_t)min(amp, 255u)}};
+      haptics.play(buzz, 1, false);
     } else if (line[0] != 0) {
-      Serial.println("指令：nav <stage> <hand> [dist] | btn <1|2|3|L> | status | mac");
+      Serial.println("指令：nav <stage> <hand> [dist] | btn <1|2|3|L> | buzz [0-255] | motor <lra|erm> | freq <Hz|0> | status | mac");
     }
   }
 }

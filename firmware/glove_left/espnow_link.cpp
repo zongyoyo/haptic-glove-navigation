@@ -8,6 +8,8 @@
 #include <freertos/queue.h>
 #include <string.h>
 
+#include <atomic>
+
 #include "protocol.h"
 
 namespace espnow_link {
@@ -17,6 +19,13 @@ uint8_t peer[6];
 bool peerIsBroadcast = true;
 uint8_t pair = 0;
 QueueHandle_t queue = nullptr;
+uint32_t sentCount = 0;
+std::atomic<uint32_t> failCount{0};  // Wi-Fi 執行緒寫、loop() 讀
+std::atomic<uint32_t> rxCount{0};
+
+void onSent(const wifi_tx_info_t*, esp_now_send_status_t status) {
+  if (status != ESP_NOW_SEND_SUCCESS) failCount++;
+}
 
 // 在 Wi-Fi 工作執行緒裡呼叫：只檢查與複製，不做其他事
 void onReceive(const esp_now_recv_info_t* info, const uint8_t* data, int len) {
@@ -30,6 +39,7 @@ void onReceive(const esp_now_recv_info_t* info, const uint8_t* data, int len) {
   if (n > sizeof(p.data)) n = sizeof(p.data);
   memcpy(p.data, data + proto::NOW_HEADER_LEN, n);
   p.len = (uint8_t)n;
+  rxCount++;
   xQueueSend(queue, &p, 0);
 }
 }  // namespace
@@ -63,6 +73,7 @@ bool begin(uint8_t channel, const uint8_t peerMac[6], uint8_t pairId) {
     return false;
   }
   esp_now_register_recv_cb(onReceive);
+  esp_now_register_send_cb(onSent);
   Serial.printf("[ESP-NOW] 就緒，頻道 %u，本機 MAC %s\n", channel, WiFi.macAddress().c_str());
   ready = true;
   return true;
@@ -76,7 +87,14 @@ bool forward(const uint8_t* packet, size_t len) {
   frame[1] = proto::NOW_MAGIC1;
   frame[2] = pair;
   memcpy(frame + proto::NOW_HEADER_LEN, packet, len);
-  return esp_now_send(peer, frame, proto::NOW_HEADER_LEN + len) == ESP_OK;
+  sentCount++;
+  bool ok = esp_now_send(peer, frame, proto::NOW_HEADER_LEN + len) == ESP_OK;
+  if (!ok) failCount++;
+  return ok;
+}
+
+Stats stats() {
+  return {sentCount, failCount.load(), rxCount.load()};
 }
 
 bool poll(Packet& out) {
