@@ -51,7 +51,7 @@ footer { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; font-size: 2.
     <h1>機車用觸覺輔助手套<br>組裝說明書</h1>
     <p class="lead">手背主機盒＋食指按鈕座，左右手各一組。<br>本說明以左手示範，右手使用鏡射零件（R_），步驟完全相同。</p>
     <ol class="toc" start="0">
-      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：LRA 與電池</li>
+      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：震動馬達與電池</li>
       <li>上層電路板與接線</li><li>上殼內側：導光窗與天線</li><li>合蓋、護套、鎖螺絲</li>
       <li>底墊固定到手套</li><li>按鈕座與走線</li><li>右手與功能測試</li>
     </ol>
@@ -66,7 +66,7 @@ footer { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; font-size: 2.
     <aside>
       <h2>電子零件</h2>
       <ul class="parts">
-        <li>Seeed XIAO ESP32C3（含附的外接天線）</li><li>DRV2605L 模組</li><li>硬幣型 LRA Ø10</li>
+        <li>Seeed XIAO ESP32C3（含附的外接天線）</li><li>DRV2605L 模組</li><li>硬幣型震動馬達（ERM）Ø10</li>
         <li>WS2812B 圓形小板 Ø10</li><li>鋰聚合物電池 503035</li><li>6×6×5 輕觸開關</li>
       </ul>
       <h2>五金耗材</h2>
@@ -108,13 +108,13 @@ footer { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; font-size: 2.
   <footer>機車用觸覺輔助手套　組裝說明書　·　圖為左手；右手用 R_ 零件，步驟相同<span>4</span></footer>
 </section>
 <section class="page" id="p5">
-  <header><div class="no">3</div><div><h1>下殼：LRA 與電池</h1><p class="sub">震動馬達黏在底殼，整個主機盒一起震</p></div></header>
+  <header><div class="no">3</div><div><h1>下殼：震動馬達與電池</h1><p class="sub">震動馬達黏在底殼，整個主機盒一起震</p></div></header>
   <div class="body">
-    <div class="fig"><img src="img/s3_lower.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="352.6" y1="247.1" x2="352.6" y2="317.2" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="352.6,331.2 345.6,317.2 359.6,317.2" fill="#E8711A"/><line x1="572.2" y1="254.0" x2="572.2" y2="368.1" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="572.2,382.1 565.2,368.1 579.2,368.1" fill="#E8711A"/><circle cx="376.8" cy="236.6" r="4" fill="#1B1E22"/><polyline points="376.8,236.6 316.8,86.6 308.8,86.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="304.8" y="92.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">LRA：黏進圓座</text><text x="304.8" y="114.6" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="end" class="halo">線從缺口拉出</text><circle cx="772.2" cy="226.6" r="4" fill="#1B1E22"/><polyline points="772.2,226.6 850.0,116.6 858.0,116.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="862.0" y="122.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">鋰電池 503035</text><circle cx="699.8" cy="228.7" r="4" fill="#1B1E22"/><polyline points="699.8,228.7 819.8,168.7 827.8,168.7" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="831.8" y="174.7" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">絕緣泡棉 0.5 mm</text><circle cx="533.2" cy="503.6" r="4" fill="#1B1E22"/><polyline points="533.2,503.6 573.2,604.0 581.2,604.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="585.2" y="610.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">手腕側（USB-C 開孔）</text></svg></div>
+    <div class="fig"><img src="img/s3_lower.png" alt=""><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"><line x1="352.6" y1="247.1" x2="352.6" y2="317.2" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="352.6,331.2 345.6,317.2 359.6,317.2" fill="#E8711A"/><line x1="572.2" y1="254.0" x2="572.2" y2="368.1" stroke="#E8711A" stroke-width="3" stroke-dasharray="7 5"/><polygon points="572.2,382.1 565.2,368.1 579.2,368.1" fill="#E8711A"/><circle cx="376.8" cy="236.6" r="4" fill="#1B1E22"/><polyline points="376.8,236.6 316.8,86.6 308.8,86.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="304.8" y="92.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="end" class="halo">震動馬達：黏進圓座</text><text x="304.8" y="114.6" font-size="18" font-weight="400" fill="#1B1E22" text-anchor="end" class="halo">線從缺口拉出</text><circle cx="772.2" cy="226.6" r="4" fill="#1B1E22"/><polyline points="772.2,226.6 850.0,116.6 858.0,116.6" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="862.0" y="122.6" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">鋰電池 503035</text><circle cx="699.8" cy="228.7" r="4" fill="#1B1E22"/><polyline points="699.8,228.7 819.8,168.7 827.8,168.7" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="831.8" y="174.7" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">絕緣泡棉 0.5 mm</text><circle cx="533.2" cy="503.6" r="4" fill="#1B1E22"/><polyline points="533.2,503.6 573.2,604.0 581.2,604.0" fill="none" stroke="#1B1E22" stroke-width="1.6"/><text x="585.2" y="610.0" font-size="18" font-weight="700" fill="#1B1E22" text-anchor="start" class="halo">手腕側（USB-C 開孔）</text></svg></div>
     <aside>
-      <h2>這一步用到</h2><ul class="parts"><li>L_02 下殼</li><li>LRA</li><li>鋰電池 503035</li><li>絕緣泡棉</li></ul>
-      <h2>做法</h2><ol><li>LRA 底面塗膠，壓進小指側的圓座，兩條線從缺口拉出。</li><li>電池平放在兩條限位肋之間，線朝手腕側（靠 XIAO）。</li><li>電池上面貼一片絕緣泡棉，和上層電路板隔開。</li></ol>
-      <div class="note"><b>注意</b><p>電池不可彎折、刺破；膨脹的電池不要使用。</p><p>LRA 要黏牢，鬆動會讓震動變弱又有雜音。</p></div>
+      <h2>這一步用到</h2><ul class="parts"><li>L_02 下殼</li><li>震動馬達</li><li>鋰電池 503035</li><li>絕緣泡棉</li></ul>
+      <h2>做法</h2><ol><li>震動馬達底面塗膠，壓進小指側的圓座，兩條線從缺口拉出。</li><li>電池平放在兩條限位肋之間，線朝手腕側（靠 XIAO）。</li><li>電池上面貼一片絕緣泡棉，和上層電路板隔開。</li></ol>
+      <div class="note"><b>注意</b><p>電池不可彎折、刺破；膨脹的電池不要使用。</p><p>震動馬達要黏牢，鬆動會讓震動變弱又有雜音。</p></div>
       
     </aside>
   </div>
@@ -136,7 +136,7 @@ footer { position: absolute; left: 13mm; right: 13mm; bottom: 4mm; font-size: 2.
 <tr><td>WS2812B DI／VCC／GND</td><td>D3／3V3／GND</td></tr>
 <tr><td>DRV2605L SDA／SCL</td><td>D4／D5</td></tr>
 <tr><td>DRV2605L VIN／GND</td><td>3V3／GND</td></tr>
-<tr><td>LRA 兩條線</td><td>DRV OUT+／OUT−</td></tr>
+<tr><td>馬達兩條線</td><td>DRV OUT+／OUT−</td></tr>
 <tr><td>電池 ＋／−</td><td>背面 BAT+／BAT−</td></tr>
 <tr><td>電池分壓（選配）</td><td>D0，燒錄後再接</td></tr>
 </table>

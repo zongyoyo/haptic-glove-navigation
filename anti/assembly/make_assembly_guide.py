@@ -165,7 +165,7 @@ pages.append(f"""
     <h1>機車用觸覺輔助手套<br>組裝說明書</h1>
     <p class="lead">手背主機盒＋食指按鈕座，左右手各一組。<br>本說明以左手示範，右手使用鏡射零件（R_），步驟完全相同。</p>
     <ol class="toc" start="0">
-      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：LRA 與電池</li>
+      <li>零件與工具</li><li>按鈕開關接線</li><li>鍵帽與壓框</li><li>下殼：震動馬達與電池</li>
       <li>上層電路板與接線</li><li>上殼內側：導光窗與天線</li><li>合蓋、護套、鎖螺絲</li>
       <li>底墊固定到手套</li><li>按鈕座與走線</li><li>右手與功能測試</li>
     </ol>
@@ -198,7 +198,7 @@ pages.append(f"""
     <aside>
       <h2>電子零件</h2>
       <ul class="parts">
-        <li>Seeed XIAO ESP32C3（含附的外接天線）</li><li>DRV2605L 模組</li><li>硬幣型 LRA Ø10</li>
+        <li>Seeed XIAO ESP32C3（含附的外接天線）</li><li>DRV2605L 模組</li><li>硬幣型震動馬達（ERM）Ø10</li>
         <li>WS2812B 圓形小板 Ø10</li><li>鋰聚合物電池 503035</li><li>6×6×5 輕觸開關</li>
       </ul>
       <h2>五金耗材</h2>
@@ -246,16 +246,16 @@ step_page("2", "鍵帽與壓框", "鍵帽放進卡槽，再用壓框固定",
 f = Fig("s3_lower", [bottom, up(lra, 10), up(battery, 18), up(foam, 26)], -60, 34, margin=0.8)
 f.arrow((bm.LRA_CX, bm.LRA_CY, 16.5), (bm.LRA_CX, bm.LRA_CY, 6.0))
 f.arrow((8, 0, 24.5), (8, 0, 8.5))
-f.label((bm.LRA_CX, bm.LRA_CY + 5.0, 10 + 4.9), "LRA：黏進圓座\n線從缺口拉出", -60, -150)
+f.label((bm.LRA_CX, bm.LRA_CY + 5.0, 10 + 4.9), "震動馬達：黏進圓座\n線從缺口拉出", -60, -150)
 f.label((bm.BAT_X1, bm.BAT_Y1, 18 + 6.3), "鋰電池 503035", 90, -110)
 f.label((bm.BAT_X1, 0, 26 + foam_z + 0.5), "絕緣泡棉 0.5 mm", 120, -60)
 f.label((bm.USB_CX, -HY, 6.0), "手腕側（USB-C 開孔）", 40, 120)
-step_page("3", "下殼：LRA 與電池", "震動馬達黏在底殼，整個主機盒一起震",
-          f, ["L_02 下殼", "LRA", "鋰電池 503035", "絕緣泡棉"],
-          ["LRA 底面塗膠，壓進小指側的圓座，兩條線從缺口拉出。",
+step_page("3", "下殼：震動馬達與電池", "震動馬達黏在底殼，整個主機盒一起震",
+          f, ["L_02 下殼", "震動馬達", "鋰電池 503035", "絕緣泡棉"],
+          ["震動馬達底面塗膠，壓進小指側的圓座，兩條線從缺口拉出。",
            "電池平放在兩條限位肋之間，線朝手腕側（靠 XIAO）。",
            "電池上面貼一片絕緣泡棉，和上層電路板隔開。"],
-          ["電池不可彎折、刺破；膨脹的電池不要使用。", "LRA 要黏牢，鬆動會讓震動變弱又有雜音。"])
+          ["電池不可彎折、刺破；膨脹的電池不要使用。", "震動馬達要黏牢，鬆動會讓震動變弱又有雜音。"])
 
 # ---- 4 上層電路板與接線
 lower_done = [bottom, lra, battery, foam]
@@ -274,7 +274,7 @@ wiring = """
 <tr><td>WS2812B DI／VCC／GND</td><td>D3／3V3／GND</td></tr>
 <tr><td>DRV2605L SDA／SCL</td><td>D4／D5</td></tr>
 <tr><td>DRV2605L VIN／GND</td><td>3V3／GND</td></tr>
-<tr><td>LRA 兩條線</td><td>DRV OUT+／OUT−</td></tr>
+<tr><td>馬達兩條線</td><td>DRV OUT+／OUT−</td></tr>
 <tr><td>電池 ＋／−</td><td>背面 BAT+／BAT−</td></tr>
 <tr><td>電池分壓（選配）</td><td>D0，燒錄後再接</td></tr>
 </table>

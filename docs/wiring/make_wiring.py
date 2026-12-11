@@ -197,13 +197,13 @@ def drv2605(s: Svg, sda_pin_y, scl_pin_y):
     s.ground(x0 - 60, y0 + 88)
     s.length(x0 - 76, y0 + 66, L["drv_vin"], POWER, "end")
     s.length(x0 - 76, y0 + 92, L["drv_gnd"], INK, "end")
-    # LRA 馬達
+    # 震動馬達（ERM）
     mx, my = 110, 668
     s.line([(x0, y0 + 112), (150, y0 + 112), (150, my - 8), (mx + 26, my - 8)], AMBER_DEEP, 2.5)
     s.line([(x0, y0 + 134), (165, y0 + 134), (165, my + 8), (mx + 26, my + 8)], AMBER_DEEP, 2.5)
     s.add(f'<circle cx="{mx}" cy="{my}" r="28" fill="#FFFFFF" stroke="{AMBER_DEEP}" stroke-width="2.5"/>')
     s.text(mx, my + 6, "M", 18, 700, AMBER_DEEP, "middle")
-    s.text(mx, my + 50, "LRA 線性馬達", 13, 700, INK, "middle")
+    s.text(mx, my + 50, "ERM 震動馬達", 13, 700, INK, "middle")
     s.length(172, my - 34, L["lra"], AMBER_DEEP, "start")
     s.text(mx, my + 68, "自帶的線剪到這個長度", 11, 400, MUTED, "middle")
 

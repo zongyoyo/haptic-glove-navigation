@@ -137,7 +137,7 @@
 <polyline points="250,596 165,596 165,676 136,676" fill="none" stroke="#9A5300" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="110" cy="668" r="28" fill="#FFFFFF" stroke="#9A5300" stroke-width="2.5"/>
 <text x="110" y="674" font-size="18" font-weight="700" fill="#9A5300" text-anchor="middle">M</text>
-<text x="110" y="718" font-size="13" font-weight="700" fill="#1B1E22" text-anchor="middle">LRA 線性馬達</text>
+<text x="110" y="718" font-size="13" font-weight="700" fill="#1B1E22" text-anchor="middle">ERM 震動馬達</text>
 <rect x="172" y="625" width="52.2" height="18" rx="9" fill="#FFFFFF" stroke="#9A5300" stroke-width="1.2"/>
 <text x="198.1" y="638" font-size="11" font-weight="700" fill="#9A5300" text-anchor="middle">4.5 cm</text>
 <text x="110" y="736" font-size="11" font-weight="400" fill="#6B6760" text-anchor="middle">自帶的線剪到這個長度</text>
